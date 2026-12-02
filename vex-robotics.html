@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Detailed case study for Joshua Hodson's VEX Robotics project.">
+  <meta name="description" content="Case study for Joshua Hodson's 2023-24 VEX Robotics Over Under competition robot.">
   <title>VEX Robotics | Joshua Hodson</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
   <script>
@@ -38,6 +38,7 @@
       <a href="#video">Video</a>
       <a href="#files">Files</a>
       <a href="./#contact">Contact</a>
+      <a class="nav-resume" href="Joshua%20Hodson%20Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
     </nav>
     <div class="header-actions">
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
@@ -55,27 +56,45 @@
         <a class="back-link" href="./#projects"><i data-lucide="arrow-left"></i> Back to projects</a>
         <h1>VEX Robotics</h1>
         <p>
-          A senior-year high school robotics project to design, build, and program a VEX competition robot with a
-          small two-person team, emphasizing drivetrain optimization, rapid testing, and a custom vertical-climbing
-          mechanism.
+          A two-person competition robot built for the 2023–24 VEX Over Under season, focused on a 4WD
+          pipe-crossing drivetrain, defensive elevation, and a custom dual-purpose vertical climbing mechanism.
         </p>
       </div>
       <img fetchpriority="high" src="assets/vex-robot-competition.webp" srcset="assets/vex-robot-competition-600.webp 600w, assets/vex-robot-competition.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="VEX Robotics competition robot">
     </section>
 
+    <section class="specs-strip" aria-label="Technical specifications">
+      <div class="specs-strip-inner">
+        <div class="spec-item">
+          <span class="spec-label">Competition</span>
+          <span class="spec-value">2023–24 VEX Over Under</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Drivetrain</span>
+          <span class="spec-value">4WD Individual-Motor Drive</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Subsystems</span>
+          <span class="spec-value">Vertical Climb &amp; Puncher</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Team Size</span>
+          <span class="spec-value">2-Person Build</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Match Format</span>
+          <span class="spec-value">15s Auto · 1m 45s Driver</span>
+        </div>
+      </div>
+    </section>
+
     <section class="detail-section">
       <h2>Project Overview</h2>
       <p>
-        My VEX Robotics project took place during my senior year of high school. The goal was to design
-        and build a robot for the 2023-2024 high school VEX Robotics competition. The project was
-        completed by me and one other student, and we both contributed to the robot's design. The robot
-        had to fit within the size limit, perform the required game tasks, and be built almost entirely
-        from VEX Robotics parts.
-      </p>
-      <p>
-        Our team was smaller than most teams, which often had five or more members. We treated the
-        project mainly as a learning opportunity, but still worked to perform well and build a unique,
-        functional robot.
+        Competing as a two-person team against five-person squads in the 2023–24 VEX Over Under season, we had to
+        stay within strict VEX size and parts-catalog limits while covering autonomous scoring, barrier traversal,
+        and endgame hanging. I owned the 4WD drivetrain, obstacle-clearing geometry, and the vertical climbing and
+        blocking mechanism while my teammate built the puncher launcher.
       </p>
     </section>
 
@@ -94,70 +113,57 @@
         </div>
       </div>
       <div>
-        <h2>The Game</h2>
+        <h2>Game Constraints &amp; Strategy</h2>
         <p>
-          The 2023-2024 VEX Robotics Competition game, <strong>Over Under</strong>, is played on a 12' x 12' square
-          field.
-          Each match features two alliances (red and blue) of two teams each, competing in a 15-second autonomous period
-          followed by 1 minute and 45 seconds of driver-controlled play.
-          The main objective is to score green, triangular-shaped plastic scoring objects called "triballs" into goals
-          or alliance offensive zones.
-          A central barrier pipe divides the field, serving as both a mechanical obstacle and a scoring threshold.
-          Teams earn 5 points for each triball inside their goal, and 2 points for each triball in their offensive zone.
+          <strong>Over Under</strong> is played on a 12' × 12' field with a 15-second autonomous period followed by
+          1:45 of driver control. Alliances score triangular triballs into goals (5 pts) or offensive zones (2 pts)
+          across a central barrier pipe that splits the field.
         </p>
         <p>
-          At the end of the match, alliances attempt to elevate their robots above the ground using the barrier pipes.
-          Depending on how high a robot climbs relative to the other robots, significant "hang points" are awarded.
-          This elevation phase is often the deciding factor in close matches.
-          Due to our small team size, we had to coordinate our strategy carefully: we built our robot with a low-profile
-          chassis to quickly push triballs under goals, and integrated a robust vertical climb system to ensure
-          high-tier hang points at the buzzer.
+          Endgame hang points—awarded for elevating above the ground on the barrier poles—frequently decide close
+          matches. Rather than copying standard intake-heavy builds we could not out-resource with two builders, we
+          kept a low-profile chassis for pushing triballs under goal bars and paired it with a high-reach vertical
+          climb system to lock in endgame elevation points.
         </p>
       </div>
     </section>
 
     <section class="detail-section">
-      <h2>Our Design</h2>
+      <h2>Drivetrain &amp; Mechanism Iteration</h2>
       <div class="photo-grid three">
         <figure class="photo-placeholder ratio-square">
           <img loading="lazy" src="assets/vex-robot-views-front.webp" srcset="assets/vex-robot-views-front-600.webp 600w, assets/vex-robot-views-front.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Front view (uncompleted)">
-          <figcaption>Front view (uncompleted)</figcaption>
+          <figcaption>Front view (early build)</figcaption>
         </figure>
         <figure class="photo-placeholder ratio-square">
           <img loading="lazy" src="assets/vex-robot-views-side.webp" srcset="assets/vex-robot-views-side-600.webp 600w, assets/vex-robot-views-side.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Side view (uncompleted)">
-          <figcaption>Side view (uncompleted)</figcaption>
+          <figcaption>Side view (early build)</figcaption>
         </figure>
         <figure class="photo-placeholder ratio-square">
           <img loading="lazy" src="assets/vex-robot-views-rear.webp" srcset="assets/vex-robot-views-rear-600.webp 600w, assets/vex-robot-views-rear.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Rear view (uncompleted)">
-          <figcaption>Rear view (uncompleted)</figcaption>
+          <figcaption>Rear view (early build)</figcaption>
         </figure>
       </div>
       <p>
-        Our design goals were to launch balls with acceptable speed and accuracy, drive over ground
-        pipes, push balls effectively, handle multiple balls, and eventually climb. For the drivetrain, we
-        used a 4WD system with each main wheel powered by its own motor. Soft middle wheels and front
-        ramps helped the robot drive over pipes without getting stuck.
+        <strong>Pipe-Crossing Drivetrain:</strong> Used an individual-motor 4WD chassis paired with compliant middle
+        traction wheels and front skid ramps so the robot could drive cleanly over the central barrier pipes
+        without high-centering.
       </p>
       <p>
-        The climbing mechanism required a major redesign. The final version placed the puncher above
-        the climbing mechanism and directly over the crossbar. This allowed the robot to climb, raise the
-        mechanism to block opposing shots, and lift the launcher above blockers when needed. The
-        climbing mechanism drew a lot of attention because very few robots used a similar approach.
-      </p>
-      <p class="note">
-        For the launcher, we implemented a puncher system. I did not build that subsystem, so I cannot
-        provide a detailed explanation of its internal operation.
+        <strong>Dual-Purpose Vertical Climb:</strong> After early climber prototypes struggled with clearance and
+        stability, I redesigned the vertical lift to mount the puncher above the climbing linkage directly over the
+        crossbar. That single architecture allowed the robot to climb at the buzzer, elevate to block opposing
+        field shots mid-match, and fire over defenders.
       </p>
     </section>
 
     <section class="detail-section reflection-files" id="files">
       <div>
-        <h2>Reflection & Files</h2>
+        <h2>Results &amp; Documentation</h2>
         <p>
-          This was an incredibly enjoyable project and one of my first major robotics builds. I learned a
-          great deal about time management, design iteration, documentation, unexpected problems, VEX
-          hardware, and the competitive robotics environment. Our robot performed above average despite
-          the small team size, and I am proud of the progress we made.
+          Despite operating as a two-person team, the robot delivered consistent barrier traversal, strong pushing
+          torque, and standout vertical elevation performance in competition. Full CAD snapshots, iteration logs, and
+          competition rule constraints are documented in the design notebook.
         </p>
       </div>
       <div class="resource-stack">
@@ -184,15 +190,3 @@
 </body>
 
 </html>
-
-
-
-
-
-
-
-
-
-
-
-

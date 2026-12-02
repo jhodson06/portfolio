@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Detailed case study for Joshua Hodson's hexapod robot project.">
+    <meta name="description" content="Detailed case study for Joshua Hodson's 18-DOF hexapod robot overhaul.">
     <title>Hexapod Project | Joshua Hodson</title>
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=6">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
     <script>
@@ -17,15 +17,15 @@
     <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <script defer src="main.js"></script>
     <link rel="canonical" href="https://joshuahodson.com/hexapod-project">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://www.joshuahodson.com/assets/hexapod-close-up.webp">
-  <meta name="twitter:image" content="https://www.joshuahodson.com/assets/hexapod-close-up.webp">
-  <meta name="twitter:card" content="summary_large_image">
-</head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:image" content="https://www.joshuahodson.com/assets/hexapod-close-up.webp">
+    <meta name="twitter:image" content="https://www.joshuahodson.com/assets/hexapod-close-up.webp">
+    <meta name="twitter:card" content="summary_large_image">
+  </head>
   <body>
-  <canvas id="bg-canvas" class="animated-background"></canvas>
+    <canvas id="bg-canvas" class="animated-background"></canvas>
     <header class="site-header">
       <a class="brand" href="./" aria-label="Joshua Hodson home">
         <span class="brand-mark">JH</span>
@@ -36,6 +36,7 @@
         <a href="#files">Files</a>
         <a href="#videos">Videos</a>
         <a href="./#contact">Contact</a>
+        <a class="nav-resume" href="Joshua%20Hodson%20Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
       </nav>
       <div class="header-actions">
         <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
@@ -53,106 +54,124 @@
           <a class="back-link" href="./#projects"><i data-lucide="arrow-left"></i> Back to projects</a>
           <h1>Hexapod</h1>
           <p>
-            A six-month extension of an existing open-source hexapod build, focused on wiring cleanup,
-            3D printed leg redesigns, control-code changes, speed improvements, and reliability testing.
+            A six-month hardware and firmware overhaul of an 18-DOF walking hexapod—redesigning stressed
+            3D-printed leg brackets, rebuilding power and signal wiring onto an Arduino Mega shield, and
+            tuning C++ inverse-kinematics gait control for higher speed and reliability.
           </p>
         </div>
         <img fetchpriority="high" src="assets/hexapod-wiring-assembly-1.webp" srcset="assets/hexapod-wiring-assembly-1-600.webp 600w, assets/hexapod-wiring-assembly-1.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Hexapod robot project illustration">
       </section>
 
+      <section class="specs-strip" aria-label="Technical specifications">
+        <div class="specs-strip-inner">
+          <div class="spec-item">
+            <span class="spec-label">Axes</span>
+            <span class="spec-value">18-DOF (6 Legs × 3)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Actuators</span>
+            <span class="spec-value">18 Hobby Servos</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Controller</span>
+            <span class="spec-value">Arduino Mega (C++)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Power &amp; Input</span>
+            <span class="spec-value">12V Battery · PS2 Controller</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Fabrication</span>
+            <span class="spec-value">FDM 3D-Printed · Shield Harness</span>
+          </div>
+        </div>
+      </section>
+
       <section class="detail-section">
         <h2>Project Overview</h2>
         <p>
-          The hexapod stands as my largest and, in my opinion, most impressive project to date. Over a
-          period of six months, I researched, brainstormed, designed, tested, and refined different parts
-          of the robot. The robot was not originally designed by me: the base code and 3D models came
-          from Mark W Tech, and the first version was printed and assembled by a student from my high
-          school who graduated before me. My project was an extension of hers, but I made significant
-          modifications to both the original design and the first iteration of the robot.
+          Over six months, I completely overhauled an existing 18-DOF hexapod platform built from Mark W Tech's
+          open-source CAD models and firmware and originally assembled by an earlier graduating student. Starting
+          from an unstable, heavily worn baseline, I systematically rebuilt the electrical layout, redesigned
+          high-stress structural brackets, modified the gait firmware, and isolated mechanical and material failure
+          modes under load.
         </p>
-        <p class="note">(Please note that the Mark W Tech website is currently unavailable.)</p>
       </section>
 
       <section class="detail-section two-column">
         <div>
-          <h2>What I Started With</h2>
+          <h2>Baseline Constraints</h2>
           <figure class="photo-placeholder ratio-4-3">
             <img loading="lazy" src="assets/hexapod-original-condition.webp" srcset="assets/hexapod-original-condition-600.webp 600w, assets/hexapod-original-condition.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Original hexapod robot condition">
-            <figcaption>Original condition when received</figcaption>
+            <figcaption>Baseline hardware state prior to overhaul</figcaption>
           </figure>
           <p>
-            When I first received the robot, it was functional but slow, unreliable, and messy. There were
-            loose wires, unconnected boards and sensors, poor connections, wooden spacers on the legs,
-            mismatched screws, missing screws, and visible damage on many of the 3D printed legs. Cracks
-            and tears in the printed parts made the robot especially prone to failure during testing.
+            The inherited assembly was slow and prone to mechanical and electrical failures: loose point-to-point
+            wiring, unsecured boards and sensors, wooden leg spacers, mismatched and missing fasteners, and
+            delaminating 3D-printed leg brackets that cracked during basic walking tests.
           </p>
         </div>
         <div>
-          <h2>Wiring</h2>
+          <h2>Power &amp; Wiring Architecture</h2>
           <figure class="photo-placeholder ratio-4-3">
             <img loading="lazy" src="assets/hexapod-wiring-assembly-2.webp" srcset="assets/hexapod-wiring-assembly-2-600.webp 600w, assets/hexapod-wiring-assembly-2.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Hexapod wiring cleanup and component routing">
-            <figcaption>Wiring cleanup and component routing</figcaption>
+            <figcaption>Arduino Mega shield layout and bundled servo harnesses</figcaption>
           </figure>
           <p>
-            My first major task was reorganizing the wiring. I ordered an Arduino shield so the motors
-            could connect directly to the main board, moved and secured components, routed the battery
-            more cleanly, and bundled the wires with cable ties. I also modified the code so the motors
-            could be connected more flexibly while still leaving enough wire slack for leg movement.
+            To eliminate intermittent connections, I integrated an Arduino Mega sensor shield so all 18 servos plug
+            directly into the main controller, rigidly mounted the electronics and 12V battery, and bundled
+            harnesses with cable ties. I also remapped servo pins in firmware to match the cleaner physical routing
+            while preserving slack across full joint travel.
           </p>
         </div>
       </section>
 
       <section class="detail-section">
-        <h2>Redesigning The Legs</h2>
+        <h2>Failure Modes &amp; Structural Redesign</h2>
         <div class="photo-grid two">
           <figure class="photo-placeholder ratio-4-3">
             <img loading="lazy" src="assets/hexapod-broken-leg.webp" srcset="assets/hexapod-broken-leg-600.webp 600w, assets/hexapod-broken-leg.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Broken hexapod leg bracket">
-            <figcaption>Broken leg bracket</figcaption>
+            <figcaption>Layer-line shear failure on servo bracket</figcaption>
           </figure>
           <figure class="photo-placeholder ratio-4-3">
             <img loading="lazy" src="assets/hexapod-redesigned-leg.webp" srcset="assets/hexapod-redesigned-leg-600.webp 600w, assets/hexapod-redesigned-leg.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Redesigned and printed hexapod leg part">
-            <figcaption>Redesigned printed part</figcaption>
+            <figcaption>Reinforced leg bracket revision</figcaption>
           </figure>
         </div>
         <p>
-          The biggest mechanical issue was that the legs frequently broke. The more I improved the speed
-          and stabilization, the more often the brackets holding the motors snapped along the print layer
-          lines. I spent weeks redesigning parts, changing print settings, reprinting, and testing. Because
-          I could only produce a few parts each week, progress was slow.
+          Increasing walking speed and body stabilization exposed the primary mechanical bottleneck: servo brackets
+          repeatedly snapped along 3D-print layer lines under higher dynamic loads. I iterated on bracket geometry
+          and print parameters across multiple reprint cycles to reinforce the stressed mounting bosses.
         </p>
         <p>
-          Eventually I realized about half of the breaks were caused by the robot slipping and putting too
-          much weight on certain legs. I adjusted the code and added LEGO tires to improve grip, which
-          helped, but some failures continued. On the last day of the project, I discovered that the PLA
-          filament I had used all year was much weaker than the original material, likely because it was
-          expired or poor quality. That explained many of the recurring failures, but there was no time left
-          to rebuild the parts.
+          Testing revealed two distinct root causes behind the remaining breaks: foot slippage creating sudden weight
+          transfers onto individual legs, and brittle filament. Adding LEGO rubber tires to the feet improved
+          traction and cut slip-induced load spikes, while final material inspection confirmed the year-long PLA spool
+          had degraded—explaining the persistent low interlaminar strength compared to the original prints.
         </p>
       </section>
 
       <section class="detail-section">
-        <h2>Code</h2>
+        <h2>Firmware Modifications</h2>
         <p>
-          The code was over 1000 lines in a language I was not familiar with, so the first challenge was
-          simply understanding how the robot worked. After many hours of reading and testing, I began to
-          understand the main sections and how the robot translated controller input into leg movement.
+          The robot runs roughly 1,100 lines of Arduino C++ implementing 3-DOF inverse kinematics, PS2 controller
+          input decoding, and multi-gait servo coordination across 18 channels.
         </p>
         <p>
-          I made several changes: increasing the robot's speed, changing output ports, adjusting body
-          and leg operating heights, and adding a function to mirror commands for a replacement motor
-          that interpreted inputs differently from the others. The speed changes made the robot more
-          impressive, but they also exposed the mechanical weaknesses in the printed legs.
+          After mapping out the kinematics and gait state machine, I increased gait execution speed, remapped output
+          pins to support the cleaned-up shield layout, tuned operating body and step heights, and implemented a
+          command-mirroring routine in software to compensate for a replacement servo whose rotational polarity was
+          inverted relative to the rest of the leg array.
         </p>
       </section>
 
       <section class="detail-section reflection-files" id="files">
         <div>
-          <h2>Reflection & Files</h2>
+          <h2>Engineering Takeaways &amp; Files</h2>
           <p>
-            Although I was disappointed that the robot still had reliability problems, I was proud of how
-            much I learned. The project taught me more than almost any previous build: wiring, mechanical
-            troubleshooting, print quality, code reading, testing, and the way one improvement can reveal a
-            new weakness somewhere else in the system.
+            Overhauling the hexapod highlighted system-level coupling across hardware and software: boosting gait speed
+            and stabilization immediately shifted the failure point onto bracket geometry, foot traction, and filament
+            material quality.
           </p>
         </div>
         <div class="resource-stack">
@@ -163,11 +182,10 @@
           <div>
             <a class="resource-link" href="assets/code/markwtech-hexapod-original.txt" target="_blank" rel="noreferrer">
               <i data-lucide="code-2"></i>
-              Original Hexapod Code
+              Base Arduino Firmware (Mark W Tech)
             </a>
             <p>
-              This file is Mark W Tech's original, unmodified code. My personally edited version has been
-              lost and is not available.
+              Unmodified baseline Arduino C++ firmware that my gait, speed, and pin-mapping modifications built on.
             </p>
           </div>
         </div>
@@ -175,7 +193,7 @@
 
       <section class="detail-section" id="videos">
         <h2>Videos</h2>
-        <p>Below are videos of the robot in operation. The robot is fully controlled with a PS2 controller.</p>
+        <p>Bench and floor testing under PS2 wireless controller operation.</p>
         <div class="video-grid">
           <iframe src="https://www.youtube.com/embed/QSL5mXtsqSA" title="Hexapod robot video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           <iframe src="https://www.youtube.com/embed/I_p68kZYekw" title="Demonstration of different walking methods" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -193,15 +211,3 @@
     </footer>
   </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-

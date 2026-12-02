@@ -252,21 +252,35 @@ if (portfolioWidget) {
   ])
     .then(([data]) => {
       const equityFormatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+      const compactCurrency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
       const currentEquity = parseFloat(data.equity);
       const lastEquity = parseFloat(data.last_equity);
-      
+      const initialEquity = (data.history && data.history.length > 0) ? parseFloat(data.history[0].equity) : 50000;
+
+      const totalChange = currentEquity - initialEquity;
+      const totalPct = (totalChange / initialEquity) * 100;
+      const totalColor = totalChange >= 0 ? "var(--accent)" : "#f85149";
+      const totalSign = totalChange >= 0 ? "+" : "";
+
       const change = currentEquity - lastEquity;
-      const changePct = (change / lastEquity) * 100;
-      
-      const isPositive = change >= 0;
-      const color = isPositive ? "var(--accent)" : "#f85149";
-      const sign = isPositive ? "+" : "";
+      const changePct = lastEquity ? (change / lastEquity) * 100 : 0;
+      const todayColor = change >= 0 ? "var(--accent)" : "#f85149";
+      const todaySign = change >= 0 ? "+" : "";
 
       document.getElementById("portfolio-equity").innerText = equityFormatter.format(currentEquity);
-      
+
       const plElement = document.getElementById("portfolio-pl");
-      plElement.innerText = `${sign}${equityFormatter.format(change)} (${sign}${changePct.toFixed(2)}%) Today`;
-      plElement.style.color = color;
+      plElement.style.color = "";
+      if (Math.abs(change) < 0.01) {
+        plElement.innerHTML =
+          `<b style="color:${totalColor};font-weight:700;">${totalSign}${totalPct.toFixed(2)}% All-Time</b> ` +
+          `<b style="color:var(--muted);font-weight:500;">(${totalSign}${compactCurrency.format(totalChange)}) · Market Closed</b>`;
+      } else {
+        plElement.innerHTML =
+          `<b style="color:${totalColor};font-weight:700;">${totalSign}${totalPct.toFixed(2)}% All-Time</b> ` +
+          `<b style="color:var(--muted);font-weight:500;">(${totalSign}${compactCurrency.format(totalChange)}) · </b>` +
+          `<b style="color:${todayColor};font-weight:600;">${todaySign}${changePct.toFixed(2)}% Today</b>`;
+      }
 
       if (data.last_updated) {
         const date = new Date(data.last_updated);

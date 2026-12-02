@@ -1,0 +1,8 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Local planning notes and reference dossiers (not published to GitHub Pages)
+notes/

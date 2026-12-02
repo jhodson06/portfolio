@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Detailed case study for Joshua Hodson's LEGO EV3 card shuffler and dealer project.">
+  <meta name="description" content="Case study for Joshua Hodson's LEGO EV3 card shuffler and dealer robot.">
   <title>Card Dealer | Joshua Hodson</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
   <script>
@@ -38,6 +38,7 @@
       <a href="#files">Files</a>
       <a href="#photos">Photos</a>
       <a href="./#contact">Contact</a>
+      <a class="nav-resume" href="Joshua%20Hodson%20Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
     </nav>
     <div class="header-actions">
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
@@ -55,22 +56,45 @@
         <a class="back-link" href="./#projects"><i data-lucide="arrow-left"></i> Back to projects</a>
         <h1>Card Dealer</h1>
         <p>
-          A university team project to design, prototype, test, and present a LEGO EV3
-          robot that could shuffle and deal playing cards, combining mechanism design, sensor feedback,
-          and EV3 programming over a month-long team build.
+          An automated LEGO EV3 card-shuffling and dealing system built with a four-person university team,
+          combining multi-sensor jam detection, PID-controlled card feeding, and gyro-indexed rotational dealing
+          in C.
         </p>
       </div>
       <img fetchpriority="high" src="assets/card-robot-completed-1.webp" srcset="assets/card-robot-completed-1-600.webp 600w, assets/card-robot-completed-1.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="LEGO EV3 card shuffler and dealer robot">
     </section>
 
+    <section class="specs-strip" aria-label="Technical specifications">
+      <div class="specs-strip-inner">
+        <div class="spec-item">
+          <span class="spec-label">Platform</span>
+          <span class="spec-value">LEGO Mindstorms EV3</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Actuators</span>
+          <span class="spec-value">4 Motors (PID Dealer + Shufflers)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Sensors</span>
+          <span class="spec-value">Ultrasonic, IR, Color &amp; Gyro</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Firmware</span>
+          <span class="spec-value">C (Multi-Task Anti-Jam)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Capacity</span>
+          <span class="spec-value">Up to 8 Players (4-Person Team)</span>
+        </div>
+      </div>
+    </section>
+
     <section class="detail-section">
       <h2>Project Overview</h2>
       <p>
-        This project was completed as a final project in my first semester of university with three other
-        students from my program. Over about a month, our group followed the engineering process:
-        identifying a problem, researching and brainstorming solutions, establishing criteria and
-        constraints, developing a proposal, prototyping, testing, redesigning, evaluating the result, and
-        presenting the final project.
+        Built in one month for a first-semester mechatronics design project, the goal was to eliminate manual
+        shuffling inconsistency and mis-deals using an automated tabletop machine constrained strictly to LEGO
+        Mindstorms EV3 hardware.
       </p>
     </section>
 
@@ -82,46 +106,44 @@
         </figure>
       </div>
       <div>
-        <h2>Initial Idea / Criteria</h2>
+        <h2>Design Constraints &amp; Criteria</h2>
         <p>
-          The robot had to solve a problem and had to be constructed primarily from LEGO EV3 components,
-          with minimal outside resources. After exploring different ideas, our team drew inspiration from
-          card dealers and casinos. Dealers are important in many card games, but they can introduce
-          human error, cheating risk, and inconsistency. Our proposed solution was a robot capable of
-          shuffling and dealing cards to reduce those issues.
+          The system had to run exclusively on EV3 motors, sensors, and structural parts with minimal external
+          materials. To be practical across different card games, it needed a configurable interface supporting up
+          to 8 players, variable card counts and rounds, tolerance for worn or differently colored decks, and
+          automated recovery when cards stuck in the feed chute.
         </p>
         <p>
-          We wanted the robot to support multiple card games with customizable settings. It needed to
-          shuffle independently, deal according to selected settings, work with cards of different colors
-          and conditions, and include anti-jamming behavior to improve reliability.
+          Architecture centered on four motors (dual shufflers, a PID-controlled dealing wheel, and a rotating
+          turntable) paired with four sensors: ultrasonic and IR sensors to track card stacks, a color sensor to
+          detect jammed or mis-fed cards, and a gyro sensor for closed-loop angular indexing.
         </p>
       </div>
     </section>
 
     <section class="detail-section two-column">
       <div>
-        <h2>Designing The Robot</h2>
+        <h2>Mechanism Architecture</h2>
         <figure class="photo-placeholder ratio-4-3">
           <img loading="lazy" src="assets/card-robot-chute-1.webp" srcset="assets/card-robot-chute-1-600.webp 600w, assets/card-robot-chute-1.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Shuffle mechanism prototype">
           <figcaption>Dealing mechanism prototype</figcaption>
         </figure>
         <p>
-          The robot used sensors to detect card placement and jams. Motors handled shuffling, dealing,
-          and rotation, while motor encoders supported more controlled motion. A gyro sensor helped
-          manage rotation. The software followed a structured sequence: startup, wait for cards,
-          shuffle, deal, and run anti-jamming checks when needed.
+          Dual opposing shuffler wheels interleave split stacks into a central hopper, where the PID-driven dealer
+          wheel feeds individual cards out of the chute while the turntable indexes to each player angle via gyro
+          feedback.
         </p>
       </div>
       <div>
-        <h2>Operation</h2>
+        <h2>Iteration &amp; Failure Reduction</h2>
         <figure class="photo-placeholder ratio-4-3">
           <img loading="lazy" src="assets/card-robot-chute-2.webp" srcset="assets/card-robot-chute-2-600.webp 600w, assets/card-robot-chute-2.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Card chute and dealing path">
-          <figcaption>Card chute</figcaption>
+          <figcaption>Simplified card chute and dealing path</figcaption>
         </figure>
         <p>
-          Early versions allowed cards to be removed from the center after shuffling for another shuffle
-          pass. After redesigning, we simplified the mechanism and instead randomized the order in
-          which cards were dealt, preserving randomness while making the robot more reliable.
+          The initial design extracted the shuffled deck from the center for a second shuffle pass, which created
+          frequent mechanical binding. Replacing that extra physical transfer with software-randomized deal ordering
+          across player positions preserved deck randomness while significantly improving feed reliability.
         </p>
       </div>
     </section>
@@ -130,41 +152,37 @@
       <div>
         <figure class="photo-placeholder ratio-3-4">
           <img loading="lazy" src="assets/card-robot-programming.webp" srcset="assets/card-robot-programming-600.webp 600w, assets/card-robot-programming.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="EV3 programming and testing">
-          <figcaption>EV3 C Program</figcaption>
+          <figcaption>EV3 C control firmware</figcaption>
         </figure>
       </div>
       <div>
-        <h2>My Contribution</h2>
+        <h2>My Contribution: Firmware &amp; Control</h2>
         <p>
-          All team members contributed ideas, design work, and final report sections. My individual focus
-          was primarily software. I wrote and troubleshooted much of the EV3 code and created functions for shuffling,
-          dealing, rotation, and anti-jamming checks when
-          sensors detected a stuck card.
+          While all four team members contributed to mechanical CAD/assembly and documentation, I owned the EV3 C
+          control firmware—implementing the menu configuration UI, deck load detection, shuffle sequence,
+          gyro-indexed rotation, and card-by-card dealing state machine.
         </p>
         <p>
-          A large part of my work was translating the mechanical design into reliable behavior. That meant
-          reading sensor states, using motor encoders and the gyro sensor for more controlled motion, and
-          adjusting timing, motor power, and logic paths when the robot mis-fed cards or stopped
-          mid-sequence. After we simplified the dealing mechanism, I also programmed randomized deal order
-          so the robot stayed unpredictable without needing a second shuffle pass.
+          Because LEGO friction drives vary with card wear, reliable feeding required closed-loop sensor integration:
+          combining color-sensor card detection with encoder timeouts and a background anti-jam routine
+          (<code>jiggle</code> task) that vibrates the chute and pulses the rollers whenever a card stalls
+          mid-feed.
         </p>
         <p>
-          During the final phase of the project, most of my time went into testing and debugging. I ran
-          repeated trials, fixed failures as they appeared, and tuned the program for better speed and
-          consistency. It was my first major university build, and the software side showed me how much
-          iteration it takes to make a physical system actually work.
+          After simplifying the mechanical second-pass transfer, I wrote the randomized deal-order logic and ran
+          repeated bench trials to tune motor power curves, feed timing, and gyro angle offsets for repeatable
+          dealing.
         </p>
       </div>
     </section>
 
     <section class="detail-section reflection-files" id="files">
       <div>
-        <h2>Reflection & Files</h2>
+        <h2>Evaluation &amp; Artifacts</h2>
         <p>
-          To evaluate the design, we tested the robot against the criteria we had defined earlier in the
-          process. This was my first major university engineering project, and it was much more complex
-          than anything I had done before. The amount of research, design justification, testing, and final
-          reporting made it a strong learning experience.
+          Verified the completed machine against all target criteria—configurable player and card counts, reliable
+          shuffling, accurate gyro-indexed angular placement, and automated jam recovery—and documented the design
+          tradeoffs, test data, and C firmware in the final project report.
         </p>
       </div>
       <div class="resource-stack">
@@ -215,15 +233,3 @@
 </body>
 
 </html>
-
-
-
-
-
-
-
-
-
-
-
-

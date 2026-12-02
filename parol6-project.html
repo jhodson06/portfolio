@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Case study for Joshua Hodson's PAROL6 6-axis desktop robotic arm and pneumatic gripper build.">
+  <title>PAROL6 Robotic Arm | Joshua Hodson</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-ZTM6M3TF0B');
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script defer src="main.js"></script>
+  <link rel="canonical" href="https://joshuahodson.com/parol6-project">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:image" content="https://www.joshuahodson.com/assets/hexapod-close-up.webp">
+  <meta name="twitter:image" content="https://www.joshuahodson.com/assets/hexapod-close-up.webp">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body>
+  <canvas id="bg-canvas" class="animated-background"></canvas>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Joshua Hodson home">
+      <span class="brand-mark">JH</span>
+      <span>Joshua Hodson</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="./#projects">Projects</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#tradeoffs">Tradeoffs</a>
+      <a href="#debug">Debug Log</a>
+      <a href="./#contact">Contact</a>
+      <a class="nav-resume" href="Joshua%20Hodson%20Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+    </nav>
+    <div class="header-actions">
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode">
+        <i data-lucide="sun"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="detail-hero">
+      <div>
+        <a class="back-link" href="./#projects"><i data-lucide="arrow-left"></i> Back to projects</a>
+        <h1>PAROL6 Robotic Arm</h1>
+        <p>
+          Self-sourced and built a 6-axis industrial-style desktop robotic arm from raw hardware—combining
+          3D-printed structural links, planetary gearboxes, a pneumatic gripper, custom crimped harnesses, and an
+          STM32 control stack.
+        </p>
+      </div>
+      <!-- TODO: Replace with completed PAROL6 build photo or silent looping clip -->
+      <figure class="photo-placeholder ratio-4-3">
+        <span>Photo placeholder — Completed PAROL6 6-Axis Arm</span>
+      </figure>
+    </section>
+
+    <section class="specs-strip" aria-label="Technical specifications">
+      <div class="specs-strip-inner">
+        <div class="spec-item">
+          <span class="spec-label">Axes</span>
+          <span class="spec-value">6-DOF Articulated</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Reach / Payload</span>
+          <span class="spec-value">~400 mm / ~1.1 kg</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Repeatability</span>
+          <span class="spec-value">±0.1 mm</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Actuators</span>
+          <span class="spec-value">NEMA 23/17/14 · 20:1 &amp; 10:1</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Control &amp; End-Effector</span>
+          <span class="spec-value">STM32F446 · 6× TMC5160 · 24V Pneumatic</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section two-column media-left" id="architecture">
+      <div>
+        <figure class="photo-placeholder ratio-square" style="padding: 12px; display: flex; flex-direction: column;">
+          <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"
+              style="max-height: 380px;">
+              <style>
+                .p6-node { fill: var(--surface); stroke: var(--line); stroke-width: 2; rx: 8px; }
+                .p6-node-accent { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; rx: 8px; }
+                .p6-title { fill: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 800; text-anchor: middle; }
+                .p6-sub { fill: var(--muted); font-family: Inter, system-ui, sans-serif; font-size: 10.5px; font-weight: 500; text-anchor: middle; }
+                .p6-arrow { fill: none; stroke: var(--line); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+                .p6-marker { fill: var(--line); }
+                .p6-bound { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 6 6; rx: 12px; }
+                .p6-bound-txt { fill: var(--muted); font-family: Inter, system-ui, sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+              </style>
+              <defs>
+                <marker id="p6-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5"
+                  orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" class="p6-marker" />
+                </marker>
+              </defs>
+
+              <rect x="12" y="12" width="376" height="376" class="p6-bound" />
+              <text x="26" y="32" class="p6-bound-txt">PAROL6 System Boundaries</text>
+
+              <!-- Arrows -->
+              <path d="M 200 106 L 200 142" class="p6-arrow" marker-end="url(#p6-arrow)" />
+              <text x="258" y="128" class="p6-sub" style="fill: var(--accent); font-weight: 700;">USB Serial 115200</text>
+              <path d="M 140 226 L 112 268" class="p6-arrow" marker-end="url(#p6-arrow)" />
+              <path d="M 260 226 L 288 268" class="p6-arrow" marker-end="url(#p6-arrow)" />
+
+              <!-- Band 1: Host Workstation -->
+              <g>
+                <rect x="60" y="48" width="280" height="58" class="p6-node" />
+                <text x="200" y="73" class="p6-title">Host Workstation (Python 3.11)</text>
+                <text x="200" y="90" class="p6-sub">Kinematics, Simulation &amp; Control GUI</text>
+              </g>
+
+              <!-- Band 2: Embedded Control & Power -->
+              <g>
+                <rect x="28" y="148" width="206" height="78" class="p6-node-accent" />
+                <text x="131" y="176" class="p6-title" style="fill: var(--accent-dark);">STM32F446 Control PCB</text>
+                <text x="131" y="193" class="p6-sub">6× TMC5160 Drivers (SPI)</text>
+                <text x="131" y="210" class="p6-sub" style="fill: var(--accent); font-weight: 700;">Firmware + Valve Output</text>
+
+                <rect x="246" y="148" width="126" height="78" class="p6-node" />
+                <text x="309" y="176" class="p6-title">24V Power &amp; Safety</text>
+                <text x="309" y="193" class="p6-sub">NC E-Stop Loop</text>
+                <text x="309" y="210" class="p6-sub" style="fill: var(--gold); font-weight: 700;">Inductive Homing</text>
+              </g>
+
+              <!-- Band 3: Mechanical & Pneumatic Plant -->
+              <g>
+                <rect x="28" y="274" width="168" height="82" class="p6-node" />
+                <text x="112" y="303" class="p6-title">6-Axis Manipulator</text>
+                <text x="112" y="321" class="p6-sub">J1–J3 Planetary Geared</text>
+                <text x="112" y="337" class="p6-sub" style="fill: var(--steel);">J4–J6 GT2 Belt Wrist</text>
+
+                <rect x="208" y="274" width="164" height="82" class="p6-node" />
+                <text x="290" y="303" class="p6-title">Pneumatic Gripper</text>
+                <text x="290" y="321" class="p6-sub">24V Solenoid Valve</text>
+                <text x="290" y="337" class="p6-sub" style="fill: var(--steel);">Parallel-Jaw Actuator</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>Control, power, and mechanical boundaries</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h2>System Architecture</h2>
+        <p>
+          Modeled after industrial 6-axis serial arms, the PAROL6 covers mechanical design, power electronics,
+          pneumatics, and embedded firmware in a single desktop platform. Rather than buying a pre-packaged kit, I
+          independently sourced the entire multi-vendor Bill of Materials, printed all structural and gripper parts,
+          built the drivetrains and wire harnesses, flashed the STM32 controller, and deployed the Python control stack.
+        </p>
+        <p style="margin-top: 14px;">
+          The host computer sends joint commands over USB serial to an STM32 microcontroller driving six stepper axes
+          over SPI, while a 24V power bus feeds the motors, homing sensors, Emergency Stop safety loop, and solenoid-driven
+          pneumatic gripper.
+        </p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="tradeoffs">
+      <h2>Key Engineering Tradeoffs</h2>
+      <p>
+        Building the arm from raw components meant balancing cost, torque capacity, moving inertia, and cable
+        reliability across every joint.
+      </p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Multi-Vendor Self-Sourcing vs. Kit</h3>
+          <p>
+            Audited the CAD assembly and BOM across multiple suppliers to verify shaft diameters, gear ratios,
+            bearing series, and connector pitches independently—cutting cost while ensuring full component traceability.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Planetary Base vs. Belt-Driven Wrist</h3>
+          <p>
+            Placed heavier geared motors (20:1 and 10:1) at the lower joints where leverage is highest, and used compact
+            belt-driven steppers inside the wrist so distal mass and rotational inertia stay low.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Internal Routing vs. External Looms</h3>
+          <p>
+            Routed motor leads, sensor wires, and 4 mm air tubing internally through hollow-bore bearings with joint
+            service loops—eliminating external snag hazards and cable fatigue across full travel.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section two-column" id="build">
+      <div>
+        <h2>Mechanical Build &amp; Gripper</h2>
+        <figure class="photo-placeholder ratio-4-3">
+          <span>Photo placeholder — Planetary gearboxes &amp; wrist drive</span>
+          <figcaption>FDM chassis, hollow-bore bearings, and parallel-jaw gripper</figcaption>
+        </figure>
+        <p>
+          I 3D-printed all structural links and parallel-jaw gripper components in high-infill PLA+/PETG, orienting
+          prints so layer lines resist bending and twisting loads. Every bearing bore was reamed and shimmed to remove
+          axial and radial play, and brass heat-set inserts were installed for repeatable bolted clamping.
+        </p>
+      </div>
+      <div>
+        <h2>Custom Wiring, Safety &amp; Pneumatics</h2>
+        <figure class="photo-placeholder ratio-4-3">
+          <span>Photo placeholder — Control board &amp; crimped harness</span>
+          <figcaption>24V power bus, custom JST/Molex harnesses, and E-Stop loop</figcaption>
+        </figure>
+        <p>
+          All motor, sensor, and valve harnesses were measured, hand-crimped, tug-tested, and sleeved. Before powering
+          the 24V supply, I verified the main bus with a multimeter for shorts and ground continuity, wired a
+          Normally-Closed Emergency Stop to cut motor power on actuation or wire break, and plumbed the 24V solenoid
+          for leak-free gripper actuation.
+        </p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="debug">
+      <h2>Troubleshooting &amp; Bring-Up</h2>
+      <p>
+        Getting the hardware from assembled parts to a responsive bench-tested machine required isolating several
+        firmware, sensor, and workstation bugs along the way.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>STM32 Framework Build Error</h3>
+          <p>
+            <strong>Problem:</strong> A newer STM32 framework dropped a legacy SPI clock-divider call in firmware.<br>
+            <strong>Fix:</strong> Audited the stepper driver library to confirm it sets bus speed per transfer, then
+            safely removed the obsolete call without affecting driver communication.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Flashing &amp; Debug Lead Stability</h3>
+          <p>
+            <strong>Problem:</strong> Intermittent jumper contacts caused programmer drops during flashing.<br>
+            <strong>Fix:</strong> Re-tensioned the debug leads, lowered upload adapter speed, and isolated debug power
+            before verifying live USB serial telemetry.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Inductive Homing Gap Tuning</h3>
+          <p>
+            <strong>Problem:</strong> Narrow 1–2 mm sensing range risked missed triggers or mechanical collision.<br>
+            <strong>Fix:</strong> Calibrated the proximity sensor mounting nuts to hold a repeatable 0.5–1.0 mm air gap
+            to each steel target screw.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Python Control Stack Conflicts</h3>
+          <p>
+            <strong>Problem:</strong> Newer Windows Python releases failed building required robotics C-extensions.<br>
+            <strong>Fix:</strong> Deployed an isolated Python 3.11 environment so kinematics, simulation, and GUI
+            control packages installed cleanly.
+          </p>
+        </div>
+      </div>
+
+      <div class="photo-grid two" style="margin-top: 24px;">
+        <figure class="photo-placeholder ratio-4-3">
+          <span>Photo placeholder — Test failure or build iteration</span>
+          <figcaption>Bench iteration &amp; tolerance check</figcaption>
+        </figure>
+        <figure class="photo-placeholder ratio-4-3">
+          <span>Photo placeholder — CAD render vs. physical build</span>
+          <figcaption>CAD assembly compared to finished hardware</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="detail-section reflection-files" id="files">
+      <div>
+        <h2>Current Status &amp; Next Steps</h2>
+        <p>
+          All mechanical assembly, bearing shimming, custom wiring, pneumatic plumbing, STM32 firmware bring-up, and
+          host-side Python environment setup are complete. The next phase focuses on custom trajectory scripting and
+          automated pick-and-place routines.
+        </p>
+      </div>
+      <div class="resource-stack">
+        <!-- TODO: Add GitHub repo, BOM, or schematic links once ready to share -->
+        <div>
+          <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">
+            <strong>Core Stack:</strong> SolidWorks / CAD, FDM 3D Printing, 24V DC Power &amp; Pneumatics,
+            STM32 (C/C++), PlatformIO, Python 3.11
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer compact-footer">
+    <a href="mailto:jhodson@uwaterloo.ca"><i data-lucide="mail"></i> jhodson@uwaterloo.ca</a>
+    <a href="https://www.linkedin.com/in/jhodson/" target="_blank" rel="noreferrer"><svg
+        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+        <rect width="4" height="12" x="2" y="9" />
+        <circle cx="4" cy="4" r="2" />
+      </svg> LinkedIn</a>
+    <a href="https://github.com/jhodson06" target="_blank" rel="noreferrer"><svg xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" class="lucide lucide-github">
+        <path
+          d="M15 22v-4a4.8 4.8 0 0 0-1-3.02c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A4.8 4.8 0 0 0 8 18v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </svg> GitHub</a>
+    <a href="Joshua%20Hodson%20Resume.pdf" target="_blank" rel="noreferrer"><i data-lucide="file-text"></i> Resume</a>
+  </footer>
+</body>
+
+</html>
