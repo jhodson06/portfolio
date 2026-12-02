@@ -328,7 +328,6 @@ a {
 
 .intro-band h2,
 .section-heading h2,
-.split-section h2,
 .skills-band h2,
 .footer h2 {
   margin: 8px 0 0;
@@ -338,7 +337,6 @@ a {
 }
 
 .intro-band p,
-.split-section p,
 .skills-band p,
 .footer p {
   color: var(--muted);
@@ -492,45 +490,96 @@ a {
   border-radius: 0;
 }
 
-.split-section {
+.additional-grid {
   display: grid;
-  grid-template-columns: minmax(360px, 1.0fr) minmax(280px, 1.0fr);
-  gap: clamp(28px, 5vw, 70px);
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.mini-projects {
+.mini-card {
   display: grid;
-  gap: 12px;
-}
-
-.mini-projects a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 64px;
-  padding: 18px 20px;
+  grid-template-columns: 150px minmax(0, 1fr);
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 5px solid var(--clay);
   border-radius: var(--radius);
-  color: var(--ink);
-  font-weight: 800;
+  color: inherit;
   text-decoration: none;
+  box-shadow: 0 6px 20px rgba(30, 38, 32, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.mini-project-meta {
+.mini-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+}
+
+.mini-card-media {
+  background: var(--photo-bg);
+  overflow: hidden;
+}
+
+.mini-card-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 132px;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.mini-card:hover .mini-card-media img {
+  transform: scale(1.04);
+}
+
+.mini-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 20px;
+  min-width: 0;
+}
+
+.mini-card-meta {
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mini-card-body h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.mini-card:hover .mini-card-body h3 {
+  color: var(--accent);
+}
+
+.mini-card-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
   color: var(--muted);
-  font-size: 0.84rem;
-  font-weight: 600;
-  text-align: right;
-  flex-shrink: 0;
 }
 
-.mini-projects a:hover {
-  border-left-color: var(--accent);
-  box-shadow: 0 12px 30px rgba(30, 38, 32, 0.08);
+.mini-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--accent-dark);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.mini-card-cta svg {
+  width: 15px;
+  height: 15px;
 }
 
 .skills-band {
@@ -921,7 +970,7 @@ a {
   .detail-hero,
   .project.feature,
   .intro-band,
-  .split-section,
+  .additional-grid,
   .skills-band,
   .footer {
     grid-template-columns: 1fr;
@@ -1010,14 +1059,12 @@ a {
     gap: 14px 16px;
   }
 
-  .mini-projects a {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
+  .mini-card {
+    grid-template-columns: 112px minmax(0, 1fr);
   }
 
-  .mini-project-meta {
-    text-align: left;
+  .mini-card-body {
+    padding: 14px 16px;
   }
 
   .hero,

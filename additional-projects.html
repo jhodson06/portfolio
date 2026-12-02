@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description"
-    content="Joshua Hodson's additional engineering projects including mechanisms, vehicle turn systems, and custom 3D printing.">
+    content="Joshua Hodson's additional engineering projects including a projectile ballista launcher and custom 3D printer repairs.">
   <title>Additional Projects | Joshua Hodson</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
   <script>
@@ -62,14 +62,6 @@
       </p>
     </section>
 
-    <!-- SECTION 1: FEATURED PROTOTYPING BUILDS -->
-    <section class="detail-section" style="border-bottom: 0; padding-bottom: 12px;">
-      <p class="section-kicker">Core Prototyping</p>
-      <h2 style="font-size: clamp(2rem, 3.5vw, 3.8rem);">Featured Prototyping Projects</h2>
-      <p>Larger, more complete systems involving design notebooks, custom wiring, structural fabrication, and target
-        testing.</p>
-    </section>
-
     <section class="detail-section two-column media-left" id="projectile">
       <div>
         <div class="photo-row" style="display: flex; flex-direction: column; gap: 16px;">
@@ -88,24 +80,17 @@
         </div>
       </div>
       <div>
-        <p class="project-topline">Kinematics & Woodworking</p>
+        <p class="project-topline">Kinematics &amp; Mechanism Design</p>
         <h2>Projectile Ballista Launcher</h2>
         <p>
-          This project was completed as part of a physics class challenge. The objective was to design and build a
-          tennis ball launcher that could accurately launch a projectile into a small target bucket at a specific
-          distance using only elastic potential and mechanical energy. The design was constrained to fit within a 1m x
-          1m x 1m space, utilizing readily available materials.
+          Designed and built an elastic-powered tennis ball launcher constrained to a 1 m × 1 m × 1 m footprint using
+          accessible shop materials—a rigid 2×4 lumber frame, gate-hook release trigger, adjustable crossbar tension
+          pegs, and an exercise band routed through a PVC guide tube.
         </p>
         <p style="margin-top: 14px;">
-          We chose a ballista-style launcher, utilizing standard 2x4 lumber for the frame, a gate hook release trigger
-          mechanism, and adjustable peg slots along the crossbar to control the elastic band tension. For the elastic
-          component, we used an exercise band run through a PVC guide pipe to center and fire the tennis ball.
-        </p>
-        <p style="margin-top: 14px;">
-          During testing, we encountered challenges with firing distance degradation as the guiding tape wore away. We
-          resolved this by introducing a small PVC "scoop" to cradle the projectile. In the final target competition,
-          our ballista performed exceptionally well, consistently launching projectiles over 25 meters with high
-          structural stability.
+          Initial test shots lost range as the cloth guiding tape wore down under friction. Replacing the tape cradle
+          with a rigid PVC scoop stabilized release geometry, achieving repeatable 25 m+ target launches with consistent
+          structural rigidity.
         </p>
       </div>
     </section>
@@ -129,53 +114,18 @@
         </div>
       </div>
       <div>
-        <p class="project-topline">Additive Manufacturing & Repair</p>
-        <h2>3D Printer Customization</h2>
+        <p class="project-topline">Additive Manufacturing &amp; Repair</p>
+        <h2>3D Printer Rebuild</h2>
         <p>
-          I’ve owned a 3D printer for several years, and while I’ve had occasional minor issues, nothing major had
-          happened until the extruder/thermistor failed, rendering the printer unusable. After trying multiple fixes, I
-          decided to replace the extruder/hot end assembly entirely and upgraded to a new model.
+          Following a combined extruder and thermistor failure that rendered my FDM printer inoperable, I stripped the
+          stock assembly, upgraded to a newer hotend/extruder unit, and rewired the motherboard connections to match
+          the replacement hardware.
         </p>
         <p style="margin-top: 14px;">
-          This process took quite a bit of time, as I had to combine some existing components with the new model and
-          rewire part of the motherboard. Unfortunately, some of the parts I received were broken, forcing me to
-          improvise by using old parts with the new ones. Despite the setbacks, I successfully resolved the issue and
-          got the printer back in working order.
+          Several replacement parts arrived damaged out of the box, requiring custom mechanical adaptation that
+          combined salvaged components from the original assembly with the new hotend—restoring reliable extrusion
+          and thermal stability.
         </p>
-      </div>
-    </section>
-
-    <!-- SECTION 2: EXPERIMENTS & MINOR BUILDS -->
-    <section class="detail-section" style="border-bottom: 0; padding-bottom: 12px; margin-top: 32px;">
-      <p class="section-kicker">Experiments & Small Mechanisms</p>
-      <h2 style="font-size: clamp(2rem, 3.5vw, 3.8rem);">Short Studies & Incomplete Work</h2>
-      <p>A gallery of focused mechanism builds, steering prototypes, and velocity models.</p>
-    </section>
-
-    <section class="detail-section">
-      <div class="photo-grid two">
-
-        <figure class="photo-placeholder ratio-square" id="turret">
-          <img loading="lazy" src="assets/turret-swivel.webp"
-            srcset="assets/turret-swivel-600.webp 600w, assets/turret-swivel.webp 1200w"
-            sizes="(max-width: 768px) 100vw, 50vw" alt="Turret Swivel and Rotational Movement">
-          <figcaption>Turret Swivel and Rotational Movement</figcaption>
-        </figure>
-
-        <figure class="photo-placeholder ratio-square" id="vehicle">
-          <img loading="lazy" src="assets/vehicle-turning-mechanism.webp"
-            srcset="assets/vehicle-turning-mechanism-600.webp 600w, assets/vehicle-turning-mechanism.webp 1200w"
-            sizes="(max-width: 768px) 100vw, 50vw" alt="Vehicle Turning Mechanism">
-          <figcaption>Vehicle Turning Mechanism</figcaption>
-        </figure>
-
-        <figure class="photo-placeholder ratio-square" id="velocity">
-          <img loading="lazy" src="assets/velocity-maximization.webp"
-            srcset="assets/velocity-maximization-600.webp 600w, assets/velocity-maximization.webp 1200w"
-            sizes="(max-width: 768px) 100vw, 50vw" alt="Velocity Maximization Project">
-          <figcaption>Velocity Maximization Project</figcaption>
-        </figure>
-
       </div>
     </section>
   </main>

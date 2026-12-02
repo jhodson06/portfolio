@@ -7,7 +7,7 @@
   <meta name="description"
     content="Detailed case study for Joshua Hodson's Opening Range Breakout (ORB) Algorithmic Trading Bot.">
   <title>Algorithmic Trading Bot | Joshua Hodson</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
   <script>
@@ -95,27 +95,47 @@
       </div>
     </section>
 
+    <section class="specs-strip" aria-label="Technical specifications">
+      <div class="specs-strip-inner">
+        <div class="spec-item">
+          <span class="spec-label">Strategy</span>
+          <span class="spec-value">15m Opening Range Breakout</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Execution</span>
+          <span class="spec-value">Alpaca API (Paper Account)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Infrastructure</span>
+          <span class="spec-value">Oracle Cloud ARM · PM2 (24/7)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Stack</span>
+          <span class="spec-value">Python 3 · pandas · Discord Hooks</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Risk Control</span>
+          <span class="spec-value">Bracket Orders · 3:55 PM EOD Flat</span>
+        </div>
+      </div>
+    </section>
+
     <section class="detail-section">
       <h2>Project Overview</h2>
       <p>
-        I built a fully automated trading bot that runs 24/7 on Oracle Cloud. It connects directly to the Alpaca
-        brokerage API to trade an Opening Range Breakout strategy on highly volatile stocks. From analyzing pre-market
-        data to managing active trades and liquidating positions before the market closes, the entire system runs
-        completely on its own without any human intervention.
+        I built and deployed an automated Python execution engine running 24/7 on Oracle Cloud, connected to live
+        market feeds via the Alpaca paper-trading API. From pre-market symbol preparation through order routing,
+        active position management, and end-of-day liquidation, the system runs autonomously across market sessions.
       </p>
       <h3 style="margin-top: 32px;">The Problem</h3>
       <p>
-        Most home-built trading bots fail as soon as they go live. This usually happens for a few reasons:
+        Most backtested trading scripts break down when connected to live market feeds and real broker APIs:
       </p>
       <ul style="color: var(--muted); line-height: 1.6; margin-top: 14px; padding-left: 20px;">
-        <li style="margin-bottom: 10px;">They work great in perfect simulations, but break during real-world network
-          drops or API errors.</li>
-        <li style="margin-bottom: 10px;">They can't recover from crashes. If a server reboots mid-day, the bot
-          completely forgets what it was doing and leaves your money stranded.</li>
-        <li style="margin-bottom: 10px;">They don't handle edge cases well, like the stock market closing early on
-          holidays or multiple trades triggering at the exact same time.</li>
+        <li style="margin-bottom: 10px;">Transient network drops and broker API rejections disrupt naive order loops.</li>
+        <li style="margin-bottom: 10px;">Process restarts or server reboots mid-day wipe out in-memory state, leaving open positions untracked.</li>
+        <li style="margin-bottom: 10px;">Calendar and concurrency edge cases—such as holiday early closes or simultaneous multi-symbol breakouts—can cause over-allocation or stuck positions.</li>
       </ul>
-      <p>I built this bot specifically to tackle those live-environment challenges.</p>
     </section>
 
     <section class="detail-section two-column media-left">
@@ -184,82 +204,63 @@
       <div>
         <h2>How it Trades</h2>
         <p>
-          The bot trades an Opening Range Breakout strategy, which is designed to catch big price moves right after the
-          market opens. For the first few minutes of the day, it watches a stock and maps out its highest and lowest
-          prices (the "opening range").
+          The engine executes an Opening Range Breakout (ORB) strategy aimed at capturing strong directional moves
+          shortly after market open. During the opening 15-minute window (9:30–9:45 AM), it tracks each stock's high
+          and low to establish the day's opening range.
         </p>
         <p style="margin-top: 14px;">
-          <strong>Entering Trades:</strong> If the stock breaks out above that high (or below that low) and has strong
-          momentum, the bot automatically jumps in.
+          <strong>Entry Confirmation:</strong> When price breaks above the opening range high (or below the low) with
+          momentum confirmation, the engine submits an entry order sized to current account equity.
         </p>
         <p style="margin-top: 14px;">
-          <strong>Managing Risk:</strong> Every time the bot enters a trade, it instantly places safety nets (stop-loss
-          and take-profit orders) to protect the account. If a trade drags on into the afternoon, the bot automatically
-          tightens its targets so it can exit safely. By 3:55 PM, it sells everything so no money is left at risk
-          overnight.
+          <strong>Risk Management:</strong> Every filled entry is paired immediately with bracket stop-loss and
+          take-profit orders. For positions still open in the afternoon, targets tighten automatically, and all
+          remaining positions are flattened at 3:55 PM ET to eliminate overnight gap risk.
         </p>
       </div>
     </section>
 
     <section class="detail-section">
       <h2>Engineering Highlights</h2>
-      <p style="margin-bottom: 32px;">
-        Building a bot that just buys a stock is easy. Building one that can run safely and autonomously for months
-        requires solving a lot of tricky engineering problems.
+      <p>
+        Beyond strategy logic, running an autonomous trading engine continuously requires fault tolerance across
+        crashes, broker race conditions, and concurrent orders.
       </p>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
-        <div
-          style="background: var(--surface); padding: 24px; border: 1px solid var(--line); border-radius: var(--radius);">
-          <h3 style="font-size: 1.1rem; margin: 0 0 12px; color: var(--ink);">Mid-Day Crash Recovery</h3>
-          <p style="font-size: 0.95rem; color: var(--muted); margin: 0;"><strong>Problem:</strong> If the server
-            restarts while trades are open, the bot wakes up completely blind.<br><strong>Solution:</strong> When the
-            bot turns on, it directly asks the broker API what is currently happening and rebuilds its internal memory
-            from scratch.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Mid-Day Crash Recovery</h3>
+          <p><strong>Problem:</strong> A server restart mid-session wipes local memory while positions remain open.<br><strong>Solution:</strong> On startup, the engine queries live broker positions and open orders via the API and reconstructs its internal state from scratch.</p>
         </div>
-        <div
-          style="background: var(--surface); padding: 24px; border: 1px solid var(--line); border-radius: var(--radius);">
-          <h3 style="font-size: 1.1rem; margin: 0 0 12px; color: var(--ink);">Preventing "Phantom" Trades</h3>
-          <p style="font-size: 0.95rem; color: var(--muted); margin: 0;"><strong>Problem:</strong> Sometimes the bot
-            tries to cancel a trade at the exact millisecond the broker fills it, causing
-            confusion.<br><strong>Solution:</strong> The bot constantly double-checks its own memory against the live
-            broker account every 30 seconds to make sure they match perfectly.</p>
+        <div class="info-card">
+          <h3>Race-Condition Reconciliation</h3>
+          <p><strong>Problem:</strong> A cancel request can collide in-flight with a broker fill, creating state drift ("phantom" trades).<br><strong>Solution:</strong> A reconciliation loop compares local tracking against the broker account every 30 seconds to keep state synchronized.</p>
         </div>
-        <div
-          style="background: var(--surface); padding: 24px; border: 1px solid var(--line); border-radius: var(--radius);">
-          <h3 style="font-size: 1.1rem; margin: 0 0 12px; color: var(--ink);">Handling Simultaneous Trades</h3>
-          <p style="font-size: 0.95rem; color: var(--muted); margin: 0;"><strong>Problem:</strong> If three stocks break
-            out at the exact same time, the bot could accidentally spend more money than it
-            has.<br><strong>Solution:</strong> The system detects these simultaneous triggers in real-time and perfectly
-            splits the remaining account balance between them.</p>
+        <div class="info-card">
+          <h3>Simultaneous Breakout Allocation</h3>
+          <p><strong>Problem:</strong> Concurrent breakouts across multiple symbols can exceed available buying power.<br><strong>Solution:</strong> The engine detects simultaneous triggers in real time and splits remaining capital across qualifying entries without over-allocating.</p>
         </div>
-        <div
-          style="background: var(--surface); padding: 24px; border: 1px solid var(--line); border-radius: var(--radius);">
-          <h3 style="font-size: 1.1rem; margin: 0 0 12px; color: var(--ink);">Corrupt-Proof Memory</h3>
-          <p style="font-size: 0.95rem; color: var(--muted); margin: 0;"><strong>Problem:</strong> If the power cuts out
-            while the bot is saving its memory file, the file gets corrupted.<br><strong>Solution:</strong> The bot
-            saves its memory to a temporary file first, and only replaces the real file once the save is 100% complete.
-          </p>
+        <div class="info-card">
+          <h3>Atomic State Persistence</h3>
+          <p><strong>Problem:</strong> Power loss or interruption mid-write can corrupt local state files.<br><strong>Solution:</strong> State snapshots are written to a temporary file first and atomically swapped in only after the write completes cleanly.</p>
         </div>
       </div>
     </section>
 
     <section class="detail-section">
-      <h2>Working with AI to Optimize Strategy</h2>
+      <h2>Strategy Optimization &amp; Backtesting</h2>
       <p>
-        A huge part of this project was using AI pair-programming to help run massive backtests and figure out the best
-        settings. Instead of just guessing what numbers to use, we ran thousands of simulations to find what actually
-        works.
+        To tune parameters systematically rather than guessing thresholds, I built large-scale historical backtesting
+        pipelines with AI-assisted iteration across multi-year intraday data.
       </p>
       <p style="margin-top: 14px;">
-        <strong>The Power of Cross-Compounding:</strong> We found that trading a basket of stocks all from the same pool
-        of money is incredibly powerful. If one stock makes a profit in the morning, that extra cash is immediately used
-        to buy a larger position in a different stock in the afternoon, snowballing the returns.
+        <strong>Shared-Capital Cross-Compounding:</strong> Trading a basket of high-volatility equities from a single
+        pooled account lets intraday morning gains immediately scale buying power for afternoon setups across other
+        symbols.
       </p>
       <p style="margin-top: 14px;">
-        <strong>Customizing for Directions:</strong> Through all those simulations, we discovered that stocks behave
-        very differently when they go up versus when they go down. The bot now uses completely different rules for
-        "Long" (buying) and "Short" (selling) trades to maximize its win rate on every individual stock.
+        <strong>Asymmetric Long/Short Tuning:</strong> Backtest results showed distinct price dynamics on upside vs.
+        downside breakouts, leading to independent parameter profiles for long and short entries on each ticker.
       </p>
     </section>
 

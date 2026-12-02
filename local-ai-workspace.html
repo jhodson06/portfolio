@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Detailed case study for Joshua Hodson's Local AI Agent Workspace project.">
   <title>Local AI Workspace | Joshua Hodson</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
   <script>
@@ -55,8 +55,8 @@
         <a class="back-link" href="./#projects"><i data-lucide="arrow-left"></i> Back to projects</a>
         <h1>Local AI Workspace</h1>
         <p>
-          Building and optimizing a self-hosted, privacy-first AI development environment utilizing Odysseus, OpenClaw,
-          and Ollama to handle complex local repository manipulation.
+          A self-hosted, privacy-first AI development workspace combining Odysseus, OpenClaw, and Ollama for local
+          repository automation and shell workflows.
         </p>
       </div>
       <img fetchpriority="high" src="assets/ai-workspace-dashboard-2.webp"
@@ -64,16 +64,37 @@
         sizes="(max-width: 768px) 100vw, 50vw" alt="Local AI Workspace operational interface dashboard">
     </section>
 
+    <section class="specs-strip" aria-label="Technical specifications">
+      <div class="specs-strip-inner">
+        <div class="spec-item">
+          <span class="spec-label">Control Plane</span>
+          <span class="spec-value">Odysseus Web UI</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Orchestrator</span>
+          <span class="spec-value">OpenClaw Agent Loop</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Inference</span>
+          <span class="spec-value">Local LLMs via Ollama</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Tool Layer</span>
+          <span class="spec-value">Filesystem MCP + Shell Fallback</span>
+        </div>
+      </div>
+    </section>
+
     <section class="detail-section">
       <h2>Project Overview</h2>
       <p>
-        A technical exploration into local-first AI engineering. The goal was to deploy, configure, and stress-test a
-        local AI agent ecosystem capable of autonomous file management, shell execution, and multi-step coding workflows
-        directly on local hardware without sending sensitive code to external cloud providers.
+        This project evaluates how reliably local open-weight models can run autonomous file management, shell
+        execution, and multi-step repository edits directly on local hardware without sending code to external cloud
+        APIs.
       </p>
       <p class="note" style="margin-top: 18px;">
-        <strong>Note:</strong> This project is currently in progress. As development continues, new architectural
-        modifications, challenge breakdowns, and repository files will be updated here.
+        <strong>Status:</strong> Active build—architectural adjustments and benchmark traces are updated here as
+        development continues.
       </p>
     </section>
 
@@ -234,25 +255,25 @@
         </figure>
       </div>
       <div>
-        <h2>Architecture & Stack</h2>
+        <h2>Architecture &amp; Stack</h2>
         <p>
-          This project focuses heavily on orchestration, tool-calling boundaries, and local inference models:
+          Built around clear orchestration boundaries, tool-calling sandboxes, and local model inference:
         </p>
         <p style="margin-top: 14px;">
-          <strong>Workspace Framework (Odysseus):</strong> Utilized the open-source Odysseus self-hosted workspace to
-          act as the primary operational control plane and agent environment.
+          <strong>Workspace Control Plane (Odysseus):</strong> Self-hosted web interface managing sessions, context,
+          and agent runs.
         </p>
         <p style="margin-top: 14px;">
-          <strong>Local Inference Engine (Ollama):</strong> Ran open-weights LLMs entirely on local hardware via Ollama,
-          optimizing the setup to match VRAM capabilities using automated hardware-aware recommendation matrices.
+          <strong>Local Inference Engine (Ollama):</strong> Serves open-weight models locally, sizing models and
+          context windows to available GPU VRAM limits.
         </p>
         <p style="margin-top: 14px;">
-          <strong>Agent Automation (OpenClaw Framework):</strong> Experimented with OpenClaw’s autonomous architecture
-          to evaluate secure, messaging-driven, and terminal-native execution layers.
+          <strong>Agent Loop (OpenClaw):</strong> Drives tool execution, shell commands, and state verification across
+          multi-step coding tasks.
         </p>
         <p style="margin-top: 14px;">
-          <strong>Interoperability Layer (MCP):</strong> Configured Filesystem MCP servers to expose restricted local
-          directories safely to the AI model's context window.
+          <strong>Tool Interface (MCP):</strong> Exposes scoped local directories via Filesystem Model Context Protocol
+          servers.
         </p>
       </div>
     </section>
@@ -274,32 +295,25 @@
         </figure>
       </div>
 
-      <h3 style="margin-top: 32px;">Challenge 1: The MCP Directory Sandbox Wall</h3>
+      <h3 style="margin-top: 32px;">Challenge 1: MCP Directory Sandbox Boundary</h3>
       <p>
-        <strong>The Problem:</strong> During deployment, the high-level Model Context Protocol (MCP) filesystem server
-        threw constant <code>outside the allowed roots</code> input validation errors when attempting to modify
-        repository index documents. The protocol's strict root-scoping limits blocked standard file-writing mechanisms
-        despite system admin permissions.
+        <strong>Problem:</strong> Strict root-scoping in the Filesystem MCP server repeatedly threw
+        <code>outside the allowed roots</code> validation errors during index edits, blocking high-level file writes.
       </p>
       <p>
-        <strong>The Solution:</strong> Rather than relying on fragile abstracted JSON-editor tool schemas, a low-level
-        fallback pipeline was designed. By shifting file modification instructions exclusively to shell-based streaming
-        text manipulation (<code>exec_command</code> executing focused <code>sed</code>, <code>grep</code>, and
-        <code>cat</code> pipelines), the agent successfully bypassed protocol boundaries to update local documents
-        directly via the container terminal.
+        <strong>Fix:</strong> Replaced fragile JSON file-editing tool schemas with a direct shell fallback pipeline
+        running targeted <code>sed</code>, <code>grep</code>, and <code>cat</code> commands via
+        <code>exec_command</code> inside the container workspace.
       </p>
 
-      <h3 style="margin-top: 32px;">Challenge 2: Eliminating AI Assistant "Over-Explanation"</h3>
+      <h3 style="margin-top: 32px;">Challenge 2: Eliminating Conversational Token Overrun</h3>
       <p>
-        <strong>The Problem:</strong> Standard conversational system prompts caused the AI agent to engage in excessive
-        conversational chatter and try to "explain" code modifications instead of cleanly executing tool calls. This
-        clogged the token window and caused tool schema crashes due to string-formatting malformations.
+        <strong>Problem:</strong> Default conversational prompts caused the local model to waste context window tokens
+        explaining proposed edits instead of executing tool calls, leading to malformed JSON payloads.
       </p>
       <p>
-        <strong>The Solution:</strong> Authored and implemented a highly strict, non-interactive "Terminal Persona"
-        System Prompt. This prompt established a mandatory deterministic loop: <strong>Inspect &rarr; Act &rarr; Verify
-          &rarr; Report</strong>. It strictly forbade conversational pleasantries and mandated raw stdout/stderr
-        delivery, successfully training the local model to function purely as an execution-oriented lead developer.
+        <strong>Fix:</strong> Authored a non-interactive system prompt enforcing a deterministic loop—<strong>Inspect
+          &rarr; Act &rarr; Verify &rarr; Report</strong>—returning raw stdout/stderr without conversational filler.
       </p>
     </section>
 

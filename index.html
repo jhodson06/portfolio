@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preload" href="styles.css?v=6" as="style">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="preload" href="styles.css?v=7" as="style">
+  <link rel="stylesheet" href="styles.css?v=7">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
   <script>
@@ -239,31 +239,58 @@
       </div>
     </section>
 
-    <section class="section split-section" id="additional-projects">
-      <div>
+    <section class="section" id="additional-projects">
+      <div class="section-heading">
         <p class="section-kicker">Earlier &amp; smaller builds</p>
-        <h2>Additional projects</h2>
-        <p>
-          Earlier robotics builds and focused mechanical prototypes that round out my hardware, embedded, and
-          troubleshooting work.
-        </p>
+        <h2>Additional Projects</h2>
       </div>
-      <div class="mini-projects">
-        <a href="playing-card-project">
-          <span>Playing Card Dealer</span>
-          <span class="mini-project-meta">LEGO EV3 · C / PID</span>
+      <div class="additional-grid">
+        <a class="mini-card" href="playing-card-project">
+          <div class="mini-card-media">
+            <img loading="lazy" src="assets/card-robot-completed-2-600.webp" srcset="assets/card-robot-completed-2-600.webp 600w, assets/card-robot-completed-2.webp 1200w" sizes="(max-width: 768px) 120px, 160px" alt="Playing card shuffler and dealer robot">
+          </div>
+          <div class="mini-card-body">
+            <span class="mini-card-meta">Mechatronics · LEGO EV3</span>
+            <h3>Playing Card Dealer</h3>
+            <p>Automated card shuffler &amp; dealer with PID feed control, gyro indexing, and C anti-jam firmware.</p>
+            <span class="mini-card-cta">Case Study <i data-lucide="arrow-right"></i></span>
+          </div>
         </a>
-        <a href="vex-robotics">
-          <span>VEX Robotics</span>
-          <span class="mini-project-meta">2023–24 Competition · Drivetrain &amp; Climb</span>
+
+        <a class="mini-card" href="vex-robotics">
+          <div class="mini-card-media">
+            <img loading="lazy" src="assets/vex-robot-competition-600.webp" srcset="assets/vex-robot-competition-600.webp 600w, assets/vex-robot-competition.webp 1200w" sizes="(max-width: 768px) 120px, 160px" alt="VEX Robotics competition robot">
+          </div>
+          <div class="mini-card-body">
+            <span class="mini-card-meta">Competition Robotics · 2023–24</span>
+            <h3>VEX Robotics</h3>
+            <p>Two-person Over Under robot featuring a 4WD pipe-crossing drive and dual-purpose vertical climber.</p>
+            <span class="mini-card-cta">Case Study <i data-lucide="arrow-right"></i></span>
+          </div>
         </a>
-        <a href="additional-projects#printer">
-          <span>3D Printer Customization &amp; Repairs</span>
-          <span class="mini-project-meta">Hotend &amp; Motherboard Rebuild</span>
+
+        <a class="mini-card" href="additional-projects#printer">
+          <div class="mini-card-media">
+            <img loading="lazy" src="assets/3d-printer-extruder-assembly-1-600.webp" srcset="assets/3d-printer-extruder-assembly-1-600.webp 600w, assets/3d-printer-extruder-assembly-1.webp 1200w" sizes="(max-width: 768px) 120px, 160px" alt="3D printer extruder and hotend assembly">
+          </div>
+          <div class="mini-card-body">
+            <span class="mini-card-meta">Hardware Repair</span>
+            <h3>3D Printer Rebuild</h3>
+            <p>Diagnosed thermistor/extruder failure, upgraded the hotend assembly, and rewired the motherboard.</p>
+            <span class="mini-card-cta">View Build <i data-lucide="arrow-right"></i></span>
+          </div>
         </a>
-        <a href="additional-projects#projectile">
-          <span>Projectile Ballista Launcher</span>
-          <span class="mini-project-meta">25m+ Elastic Mechanism</span>
+
+        <a class="mini-card" href="additional-projects#projectile">
+          <div class="mini-card-media">
+            <img loading="lazy" src="assets/ballista-prototype-1-600.webp" srcset="assets/ballista-prototype-1-600.webp 600w, assets/ballista-prototype-1.webp 1200w" sizes="(max-width: 768px) 120px, 160px" alt="Projectile ballista launcher prototype">
+          </div>
+          <div class="mini-card-body">
+            <span class="mini-card-meta">Mechanism Design</span>
+            <h3>Projectile Ballista</h3>
+            <p>Elastic-powered launcher calibrated for repeatable 25m+ target shots within a 1m³ envelope.</p>
+            <span class="mini-card-cta">View Build <i data-lucide="arrow-right"></i></span>
+          </div>
         </a>
       </div>
     </section>
