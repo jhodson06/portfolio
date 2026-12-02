@@ -7,7 +7,7 @@
   <meta name="description"
     content="Detailed case study for Joshua Hodson's Opening Range Breakout (ORB) Algorithmic Trading Bot.">
   <title>Algorithmic Trading Bot | Joshua Hodson</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
   <script>
@@ -17,7 +17,7 @@
     gtag('config', 'G-ZTM6M3TF0B');
   </script>
   <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <script defer src="main.js"></script>
+  <script defer src="main.js?v=2"></script>
   <link rel="canonical" href="https://joshuahodson.com/orb-algorithm">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -127,7 +127,7 @@
         market feeds via the Alpaca paper-trading API. From pre-market symbol preparation through order routing,
         active position management, and end-of-day liquidation, the system runs autonomously across market sessions.
       </p>
-      <h3 style="margin-top: 32px;">The Problem</h3>
+      <h3>The Problem</h3>
       <p>
         Most backtested trading scripts break down when connected to live market feeds and real broker APIs:
       </p>
@@ -138,7 +138,7 @@
       </ul>
     </section>
 
-    <section class="detail-section two-column media-left">
+    <section class="detail-section two-column media-left centered">
       <div>
         <div class="photo-placeholder ratio-square"
           style="width: 100%; display: grid; place-items: center; border-radius: var(--radius); background: var(--photo-bg);">
@@ -227,7 +227,7 @@
         crashes, broker race conditions, and concurrent orders.
       </p>
 
-      <div class="info-grid">
+      <div class="info-grid two">
         <div class="info-card">
           <h3>Mid-Day Crash Recovery</h3>
           <p><strong>Problem:</strong> A server restart mid-session wipes local memory while positions remain open.<br><strong>Solution:</strong> On startup, the engine queries live broker positions and open orders via the API and reconstructs its internal state from scratch.</p>

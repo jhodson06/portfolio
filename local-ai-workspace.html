@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Detailed case study for Joshua Hodson's Local AI Agent Workspace project.">
   <title>Local AI Workspace | Joshua Hodson</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
   <script>
@@ -16,7 +16,7 @@
     gtag('config', 'G-ZTM6M3TF0B');
   </script>
   <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <script defer src="main.js"></script>
+  <script defer src="main.js?v=2"></script>
   <link rel="canonical" href="https://joshuahodson.com/local-ai-workspace">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -98,7 +98,7 @@
       </p>
     </section>
 
-    <section class="detail-section two-column media-left">
+    <section class="detail-section two-column media-left centered">
       <div>
         <figure class="photo-placeholder ratio-square" style="padding: 12px; display: flex; flex-direction: column;">
           <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
@@ -295,7 +295,7 @@
         </figure>
       </div>
 
-      <h3 style="margin-top: 32px;">Challenge 1: MCP Directory Sandbox Boundary</h3>
+      <h3>Challenge 1: MCP Directory Sandbox Boundary</h3>
       <p>
         <strong>Problem:</strong> Strict root-scoping in the Filesystem MCP server repeatedly threw
         <code>outside the allowed roots</code> validation errors during index edits, blocking high-level file writes.
@@ -306,7 +306,7 @@
         <code>exec_command</code> inside the container workspace.
       </p>
 
-      <h3 style="margin-top: 32px;">Challenge 2: Eliminating Conversational Token Overrun</h3>
+      <h3>Challenge 2: Eliminating Conversational Token Overrun</h3>
       <p>
         <strong>Problem:</strong> Default conversational prompts caused the local model to waste context window tokens
         explaining proposed edits instead of executing tool calls, leading to malformed JSON payloads.

@@ -3,9 +3,13 @@ const siteNav = document.querySelector(".site-nav");
 const themeToggle = document.querySelector(".theme-toggle");
 const root = document.documentElement;
 const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+let refreshBgColors = null;
 
 function setTheme(theme) {
   root.dataset.theme = theme;
+  if (refreshBgColors) {
+    refreshBgColors();
+  }
 
   if (!themeToggle) {
     return;
@@ -42,6 +46,7 @@ function setTheme(theme) {
 const bgCanvas = document.getElementById("bg-canvas");
 if (bgCanvas) {
   const ctx = bgCanvas.getContext("2d");
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let width, height;
 
 
@@ -80,10 +85,10 @@ if (bgCanvas) {
       this.colorCache = techColors[Math.floor(Math.random() * techColors.length)];
     }
 
-    draw() {
+    draw(dt) {
       const colorVal = this.colorCache || '#ffffff';
       
-      this.y += this.speed;
+      this.y += this.speed * dt;
       if (this.y - this.length > height) {
         this.reset();
       }
@@ -128,10 +133,10 @@ if (bgCanvas) {
       this.x = Math.random() * width;
       this.y = Math.random() * height;
       this.history = [];
-      this.historyMax = Math.floor(Math.random() * 30 + 15);
+      this.trailDuration = Math.random() * 60 + 30;
       this.speed = Math.random() * 1.0 + 0.5;
       this.life = 0;
-      this.maxLife = Math.random() * 200 + 100;
+      this.maxLife = Math.random() * 200 + 140;
       
       if (flowColors.length === 0) {
         flowColors = [
@@ -142,15 +147,18 @@ if (bgCanvas) {
       }
       this.color = flowColors[Math.floor(Math.random() * flowColors.length)];
     }
-    draw(t) {
-      this.history.push({x: this.x, y: this.y});
-      if (this.history.length > this.historyMax) {
+    draw(t, dt) {
+      this.history.push({ x: this.x, y: this.y, t: this.life });
+      while (
+        this.history.length > 1 &&
+        (this.life - this.history[0].t > this.trailDuration || this.history.length > 300)
+      ) {
         this.history.shift();
       }
       
       const angle = getFlowAngle(this.x, this.y, t);
-      this.x += Math.cos(angle) * this.speed;
-      this.y += Math.sin(angle) * this.speed;
+      this.x += Math.cos(angle) * this.speed * dt;
+      this.y += Math.sin(angle) * this.speed * dt;
       
       if (this.history.length > 1) {
         ctx.beginPath();
@@ -166,7 +174,7 @@ if (bgCanvas) {
         ctx.stroke();
       }
       
-      this.life++;
+      this.life += dt;
       if (this.life >= this.maxLife || this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
         this.reset();
       }
@@ -178,29 +186,56 @@ if (bgCanvas) {
     flowLines.push(new FlowLine());
   }
 
-  function drawFlowField() {
-    flowTime += 0.003;
-    flowLines.forEach(line => line.draw(flowTime));
+  refreshBgColors = () => {
+    const cs = getComputedStyle(document.documentElement);
+    const accent = cs.getPropertyValue('--accent').trim();
+    const steel = cs.getPropertyValue('--steel').trim();
+    const accentDark = cs.getPropertyValue('--accent-dark').trim();
+    techColors = [accent || '#8fd7c4', steel || '#7fa6bf'];
+    flowColors = [accent || '#146c5c', steel || '#31526b', accentDark || '#0e4a3f'];
+    techLines.forEach(l => {
+      l.colorCache = techColors[Math.floor(Math.random() * techColors.length)];
+    });
+    flowLines.forEach(l => {
+      l.color = flowColors[Math.floor(Math.random() * flowColors.length)];
+    });
+  };
+
+  function drawFlowField(dt) {
+    flowTime += 0.003 * dt;
+    flowLines.forEach(line => line.draw(flowTime, dt));
   }
 
-  function animate() {
+  let lastTimestamp = null;
+  function animate(timestamp) {
+    if (lastTimestamp === null) {
+      lastTimestamp = timestamp;
+    }
+    // Normalize speed to a consistent 60fps baseline regardless of 60/120/144/240Hz display refresh rate.
+    // Clamp dt so returning from a background tab never causes huge position jumps.
+    const dt = Math.min((timestamp - lastTimestamp) / 16.6667, 2.5);
+    lastTimestamp = timestamp;
+
     ctx.clearRect(0, 0, width, height);
     
     if (document.documentElement.dataset.theme === "light") {
-      drawFlowField();
+      drawFlowField(dt);
     } else {
-      techLines.forEach(line => line.draw());
+      techLines.forEach(line => line.draw(dt));
     }
     
     requestAnimationFrame(animate);
   }
   
   // Defer animation until after initial page load and paint to improve PageSpeed
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      requestAnimationFrame(animate);
-    }, 100);
-  });
+  if (!prefersReducedMotion) {
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        refreshBgColors();
+        requestAnimationFrame(animate);
+      }, 100);
+    });
+  }
 }
 
 setTheme(savedTheme);
