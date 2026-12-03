@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preload" href="styles.css?v=10" as="style">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="preload" href="styles.css?v=11" as="style">
+  <link rel="stylesheet" href="styles.css?v=11">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
   <script>
@@ -77,7 +77,6 @@
         </div>
       </div>
       <div class="hero-media" aria-label="Hexapod robot close-up wiring assembly on the workbench">
-        <!-- TODO: Swap to PAROL6 hero photo or silent looping clip once taken -->
         <img fetchpriority="high" src="assets/hexapod-close-up.webp" srcset="assets/hexapod-close-up-600.webp 600w, assets/hexapod-close-up.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Hexapod robot close-up wiring assembly on the workbench">
       </div>
     </section>
@@ -91,10 +90,10 @@
       <div class="project-grid two">
         <article class="project">
           <a class="project-image" href="parol6-project" aria-label="Open PAROL6 Robotic Arm detail page">
-            <!-- TODO: Replace with PAROL6 physical build photo once taken -->
-            <div class="photo-placeholder ratio-4-3">
-              <span>Photo coming soon — PAROL6 6-Axis Arm</span>
-            </div>
+            <img loading="lazy" src="assets/parol6-completed-hero.webp"
+              srcset="assets/parol6-completed-hero-600.webp 600w, assets/parol6-completed-hero.webp 1200w"
+              sizes="(max-width: 768px) 100vw, 50vw"
+              alt="Completed PAROL6 6-axis desktop robotic arm with pneumatic parallel-jaw gripper">
           </a>
           <div class="project-body">
             <div class="project-topline">
@@ -118,7 +117,10 @@
                 Case Study
                 <i data-lucide="arrow-right"></i>
               </a>
-              <!-- TODO: Add Demo video link once filmed -->
+              <a href="parol6-project#demo">
+                Demo
+                <i data-lucide="play"></i>
+              </a>
             </div>
           </div>
         </article>

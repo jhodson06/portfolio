@@ -7,7 +7,7 @@
   <meta name="description"
     content="Case study for Joshua Hodson's PAROL6 6-axis desktop robotic arm and pneumatic gripper build.">
   <title>PAROL6 Robotic Arm | Joshua Hodson</title>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
   <script>
@@ -22,8 +22,8 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://www.joshuahodson.com/assets/hexapod-close-up.webp">
-  <meta name="twitter:image" content="https://www.joshuahodson.com/assets/hexapod-close-up.webp">
+  <meta property="og:image" content="https://www.joshuahodson.com/assets/parol6-completed-hero.webp">
+  <meta name="twitter:image" content="https://www.joshuahodson.com/assets/parol6-completed-hero.webp">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -39,6 +39,7 @@
       <a href="#architecture">Architecture</a>
       <a href="#tradeoffs">Tradeoffs</a>
       <a href="#debug">Debug Log</a>
+      <a href="#demo">Demo</a>
       <a href="./#contact">Contact</a>
       <a class="nav-resume" href="Joshua%20Hodson%20Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
     </nav>
@@ -63,10 +64,10 @@
           STM32 control stack.
         </p>
       </div>
-      <!-- TODO: Replace with completed PAROL6 build photo or silent looping clip -->
-      <figure class="photo-placeholder ratio-4-3">
-        <span>Photo placeholder — Completed PAROL6 6-Axis Arm</span>
-      </figure>
+      <img fetchpriority="high" src="assets/parol6-completed-hero.webp"
+        srcset="assets/parol6-completed-hero-600.webp 600w, assets/parol6-completed-hero.webp 1200w"
+        sizes="(max-width: 768px) 100vw, 50vw"
+        alt="Completed PAROL6 6-axis desktop robotic arm with pneumatic parallel-jaw gripper">
     </section>
 
     <section class="specs-strip" aria-label="Technical specifications">
@@ -211,22 +212,29 @@
 
     <section class="detail-section two-column" id="build">
       <div>
-        <h2>Mechanical Build &amp; Gripper</h2>
+        <h2>Mechanical Build &amp; Drivetrains</h2>
         <figure class="photo-placeholder ratio-4-3">
-          <span>Photo placeholder — Planetary gearboxes &amp; wrist drive</span>
-          <figcaption>FDM chassis, hollow-bore bearings, and parallel-jaw gripper</figcaption>
+          <img loading="lazy" src="assets/parol6-gearboxes-assembly.webp"
+            srcset="assets/parol6-gearboxes-assembly-600.webp 600w, assets/parol6-gearboxes-assembly.webp 1200w"
+            sizes="(max-width: 980px) 100vw, 50vw"
+            alt="In-progress upper arm links mounted to STEPPERONLINE planetary gearboxes">
+          <figcaption>In-progress upper arm links and planetary gearboxes</figcaption>
         </figure>
         <p>
-          I 3D-printed all structural links and parallel-jaw gripper components in high-infill PLA+/PETG, orienting
-          prints so layer lines resist bending and twisting loads. Every bearing bore was reamed and shimmed to remove
-          axial and radial play, and brass heat-set inserts were installed for repeatable bolted clamping.
+          I 3D-printed all structural links, joint housings, and end-effector mounts in high-infill PLA+/PETG,
+          orienting prints so layer lines resist bending and twisting loads. Every bearing bore was reamed and shimmed
+          to eliminate axial and radial play, brass heat-set inserts were installed for repeatable bolted clamping,
+          and the planetary gearboxes and belt-driven wrist were aligned for low-backlash motion.
         </p>
       </div>
       <div>
         <h2>Wiring, Safety &amp; Pneumatics</h2>
         <figure class="photo-placeholder ratio-4-3">
-          <span>Photo placeholder — Control board &amp; crimped harness</span>
-          <figcaption>24V power bus, custom JST/Molex harnesses, and E-Stop loop</figcaption>
+          <img loading="lazy" src="assets/parol6-control-pcb-bay.webp"
+            srcset="assets/parol6-control-pcb-bay-600.webp 600w, assets/parol6-control-pcb-bay.webp 1200w"
+            sizes="(max-width: 980px) 100vw, 50vw"
+            alt="PAROL6 base electronics bay showing STM32 PCB, TMC5160 heatsinks, color-coded harnesses, and brass pneumatic fittings">
+          <figcaption>Base electronics bay: STM32 PCB, TMC5160 drivers, harnesses, and pneumatic ports</figcaption>
         </figure>
         <p>
           All motor, sensor, and valve harnesses were measured, hand-crimped, tug-tested, and sleeved. Before powering
@@ -281,12 +289,69 @@
 
       <div class="photo-grid two" style="margin-top: 24px;">
         <figure class="photo-placeholder ratio-4-3">
-          <span>Photo placeholder — Test failure or build iteration</span>
-          <figcaption>Bench iteration &amp; tolerance check</figcaption>
+          <img loading="lazy" src="assets/parol6-wrist-limit-switch.webp"
+            srcset="assets/parol6-wrist-limit-switch-600.webp 600w, assets/parol6-wrist-limit-switch.webp 1200w"
+            sizes="(max-width: 980px) 100vw, 50vw"
+            alt="PAROL6 wrist sub-assembly on workbench during continuity check with multimeter leads and mechanical homing switch">
+          <figcaption>Bench electrical check: homing switch, wrist stepper, and pneumatic ports</figcaption>
         </figure>
         <figure class="photo-placeholder ratio-4-3">
-          <span>Photo placeholder — CAD render vs. physical build</span>
-          <figcaption>CAD assembly compared to finished hardware</figcaption>
+          <img loading="lazy" src="assets/parol6-wrist-pneumatics.webp"
+            srcset="assets/parol6-wrist-pneumatics-600.webp 600w, assets/parol6-wrist-pneumatics.webp 1200w"
+            sizes="(max-width: 980px) 100vw, 50vw"
+            alt="PAROL6 wrist housing showing aviation connector, push-to-connect pneumatic fittings, and internal wire loom">
+          <figcaption>Wrist sub-assembly: aviation connector, pneumatic fittings, and wire loom</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="detail-section two-column media-left centered" id="demo">
+      <div>
+        <div class="video-grid single">
+          <iframe src="https://www.youtube.com/embed/Udy9yXlJ4_E" title="PAROL6 robotic arm motion test"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div>
+        <h2>Live Bench Bring-Up &amp; Motion Test</h2>
+        <p>
+          Once the STM32 firmware flashed cleanly and homing sensors were calibrated, I clamped the base to the
+          workbench for live closed-loop motion verification. The host Python GUI streams coordinated joint targets
+          over USB serial at 115200 baud while the STM32F446 drives all six TMC5160 stepper channels simultaneously
+          off the 24V power bus.
+        </p>
+        <p style="margin-top: 14px;">
+          Validating coordinated base, shoulder, elbow, and belt-driven wrist motion on physical hardware confirmed
+          step-per-degree scaling, backlash-free gearbox coupling, and snag-free internal wire and air-line routing
+          across joint travel.
+        </p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="gallery">
+      <h2>Build Gallery</h2>
+      <div class="photo-grid three">
+        <figure class="photo-placeholder ratio-4-3">
+          <img loading="lazy" src="assets/parol6-bom-knolling.webp"
+            srcset="assets/parol6-bom-knolling-600.webp 600w, assets/parol6-bom-knolling.webp 1200w"
+            sizes="(max-width: 980px) 100vw, 33vw"
+            alt="Self-sourced multi-vendor PAROL6 Bill of Materials organized on workbench">
+          <figcaption>Self-sourced multi-vendor Bill of Materials</figcaption>
+        </figure>
+        <figure class="photo-placeholder ratio-4-3">
+          <img loading="lazy" src="assets/parol6-internal-routing.webp"
+            srcset="assets/parol6-internal-routing-600.webp 600w, assets/parol6-internal-routing.webp 1200w"
+            sizes="(max-width: 980px) 100vw, 33vw"
+            alt="Dual planetary gearboxes with internal wire harnesses exiting hollow-bore arm housing">
+          <figcaption>Planetary actuators and internal wire routing</figcaption>
+        </figure>
+        <figure class="photo-placeholder ratio-4-3">
+          <img loading="lazy" src="assets/parol6-rear-io.webp"
+            srcset="assets/parol6-rear-io-600.webp 600w, assets/parol6-rear-io.webp 1200w"
+            sizes="(max-width: 980px) 100vw, 33vw"
+            alt="Rear view of completed PAROL6 base showing I/O terminal blocks, cooling fan, aviation connector, and pneumatic ports">
+          <figcaption>Completed base I/O, cooling fan, and pneumatic ports</figcaption>
         </figure>
       </div>
     </section>
