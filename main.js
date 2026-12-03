@@ -133,7 +133,7 @@ if (bgCanvas) {
       this.x = Math.random() * width;
       this.y = Math.random() * height;
       this.history = [];
-      this.trailDuration = Math.random() * 60 + 30;
+      this.trailDuration = Math.random() * 42 + 22;
       this.speed = Math.random() * 1.0 + 0.5;
       this.life = 0;
       this.maxLife = Math.random() * 200 + 140;
@@ -168,7 +168,7 @@ if (bgCanvas) {
         }
         
         const fade = Math.sin((this.life / this.maxLife) * Math.PI);
-        ctx.globalAlpha = fade * 0.85;
+        ctx.globalAlpha = fade * 0.45;
         ctx.strokeStyle = this.color;
         ctx.lineWidth = 1.5;
         ctx.stroke();
