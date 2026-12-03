@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preload" href="styles.css?v=12" as="style">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="preload" href="styles.css?v=14" as="style">
+  <link rel="stylesheet" href="styles.css?v=14">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
   <script>
@@ -21,7 +21,7 @@
     gtag('config', 'G-ZTM6M3TF0B');
   </script>
   <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <script defer src="main.js?v=4"></script>
+  <script defer src="main.js?v=9"></script>
   <link rel="canonical" href="https://joshuahodson.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=2">
@@ -76,8 +76,32 @@
           </a>
         </div>
       </div>
-      <div class="hero-media" aria-label="Hexapod robot close-up wiring assembly on the workbench">
-        <img fetchpriority="high" src="assets/hexapod-close-up.webp" srcset="assets/hexapod-close-up-600.webp 600w, assets/hexapod-close-up.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Hexapod robot close-up wiring assembly on the workbench">
+      <div class="hero-media ik-stage" id="ik-stage" aria-label="Interactive 3-DOF robotic arm inverse kinematics simulation">
+        <div class="ik-canvas-wrap">
+          <canvas id="hero-ik-canvas" role="img"
+            aria-label="Interactive 3-DOF planar robotic arm with live inverse kinematics and pneumatic gripper"></canvas>
+          <div class="ik-hud-top">
+            <div class="ik-status" aria-live="polite">
+              <span class="ik-status-dot" aria-hidden="true"></span>
+              <span id="ik-mode-label">LIVE IK · AUTO</span>
+            </div>
+            <div class="ik-controls">
+              <button type="button" class="ik-btn is-active" id="ik-demo-btn" aria-pressed="true"
+                title="Toggle autonomous pick-and-place demo">Auto</button>
+              <button type="button" class="ik-btn" id="ik-grip-btn" aria-pressed="false"
+                title="Toggle parallel-jaw pneumatic gripper">Grip</button>
+            </div>
+          </div>
+        </div>
+        <div class="ik-hud-bottom">
+          <div class="ik-telemetry" aria-label="Live joint telemetry">
+            <span><strong>J1</strong> <span id="ik-j1">+64°</span></span>
+            <span><strong>J2</strong> <span id="ik-j2">-76°</span></span>
+            <span><strong>J3</strong> <span id="ik-j3">-48°</span></span>
+            <span class="ik-tcp-readout"><strong>TCP</strong> <span id="ik-xy">240, 165 mm</span></span>
+          </div>
+          <span class="ik-hint">Move cursor · Click to grip</span>
+        </div>
       </div>
     </section>
 
