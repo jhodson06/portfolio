@@ -254,6 +254,30 @@ a {
   font-size: clamp(1.02rem, 1.35vw, 1.22rem);
 }
 
+.hero-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink) !important;
+  font-size: 0.9rem !important;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.availability-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1519,6 +1543,11 @@ a {
     font-size: 1rem;
   }
 
+  .hero-availability {
+    font-size: 0.85rem !important;
+    padding: 8px 12px;
+  }
+
   .hero-actions {
     margin-top: 20px;
   }
@@ -1611,4 +1640,44 @@ a {
   .ik-tcp-readout {
     display: none;
   }
+}
+
+.footer-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.not-found {
+  display: grid;
+  min-height: calc(100vh - 150px);
+  place-items: center;
+  padding: clamp(48px, 8vw, 96px) var(--gutter);
+  text-align: center;
+}
+
+.not-found-card {
+  max-width: 560px;
+  padding: clamp(28px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+
+.not-found-card h1 {
+  margin: 12px 0 14px;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1.08;
+}
+
+.not-found-card p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.not-found-card .hero-actions {
+  justify-content: center;
+  margin-top: 26px;
 }
