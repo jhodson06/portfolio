@@ -552,6 +552,7 @@ a {
 }
 
 .mini-card-media {
+  display: block;
   background: var(--photo-bg);
   overflow: hidden;
 }
@@ -592,6 +593,10 @@ a {
   color: var(--ink);
 }
 
+.mini-card-body h3 a {
+  text-decoration: none;
+}
+
 .mini-card:hover .mini-card-body h3 {
   color: var(--accent);
 }
@@ -616,6 +621,23 @@ a {
 .mini-card-cta svg {
   width: 15px;
   height: 15px;
+}
+
+.mini-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 4px;
+}
+
+.mini-card-actions .mini-card-cta {
+  margin-top: 0;
+  text-decoration: none;
+}
+
+.mini-card-actions .mini-card-cta:hover {
+  color: var(--accent);
 }
 
 .skills-band {

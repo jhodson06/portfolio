@@ -309,7 +309,7 @@ if (portfolioWidget) {
       if (Math.abs(change) < 0.01) {
         plElement.innerHTML =
           `<b style="color:${totalColor};font-weight:700;">${totalSign}${totalPct.toFixed(2)}% All-Time</b> ` +
-          `<b style="color:var(--muted);font-weight:500;">(${totalSign}${compactCurrency.format(totalChange)}) · Market Closed</b>`;
+          `<b style="color:var(--muted);font-weight:500;">(${totalSign}${compactCurrency.format(totalChange)})</b>`;
       } else {
         plElement.innerHTML =
           `<b style="color:${totalColor};font-weight:700;">${totalSign}${totalPct.toFixed(2)}% All-Time</b> ` +
