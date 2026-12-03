@@ -7,7 +7,7 @@
   <meta name="description"
     content="Case study for Joshua Hodson's PAROL6 6-axis desktop robotic arm and pneumatic gripper build.">
   <title>PAROL6 Robotic Arm | Joshua Hodson</title>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=10">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
   <script>
@@ -96,10 +96,9 @@
 
     <section class="detail-section two-column media-left centered" id="architecture">
       <div>
-        <figure class="photo-placeholder ratio-square" style="padding: 12px; display: flex; flex-direction: column;">
-          <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
-            <svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"
-              style="max-height: 380px;">
+        <figure class="photo-placeholder ratio-square diagram-card">
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
               <style>
                 .p6-node { fill: var(--surface); stroke: var(--line); stroke-width: 2; rx: 8px; }
                 .p6-node-accent { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; rx: 8px; }
@@ -181,11 +180,13 @@
 
     <section class="detail-section" id="tradeoffs">
       <h2>Key Engineering Tradeoffs</h2>
-      <p>
+      <p class="section-intro">
         Building the arm from raw components meant balancing cost, torque capacity, moving inertia, and cable
         reliability across every joint.
       </p>
       <div class="info-grid three">
+        <div class="info-card">
+          <h3>Multi-Vendor Self-Sourcing vs. Kit</h3>
           <p>
             Audited the CAD assembly and BOM across multiple suppliers to verify shaft diameters, gear ratios,
             bearing series, and connector pitches independently—cutting cost while ensuring full component traceability.
@@ -222,7 +223,7 @@
         </p>
       </div>
       <div>
-        <h2>Custom Wiring, Safety &amp; Pneumatics</h2>
+        <h2>Wiring, Safety &amp; Pneumatics</h2>
         <figure class="photo-placeholder ratio-4-3">
           <span>Photo placeholder — Control board &amp; crimped harness</span>
           <figcaption>24V power bus, custom JST/Molex harnesses, and E-Stop loop</figcaption>
@@ -238,12 +239,14 @@
 
     <section class="detail-section" id="debug">
       <h2>Troubleshooting &amp; Bring-Up</h2>
-      <p>
+      <p class="section-intro">
         Getting the hardware from assembled parts to a responsive bench-tested machine required isolating several
         firmware, sensor, and workstation bugs along the way.
       </p>
 
       <div class="info-grid two">
+        <div class="info-card">
+          <h3>STM32 Framework Build Error</h3>
           <p>
             <strong>Problem:</strong> A newer STM32 framework dropped a legacy SPI clock-divider call in firmware.<br>
             <strong>Fix:</strong> Audited the stepper driver library to confirm it sets bus speed per transfer, then
@@ -299,10 +302,10 @@
       </div>
       <div class="resource-stack">
         <!-- TODO: Add GitHub repo, BOM, or schematic links once ready to share -->
-        <div>
-          <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">
-            <strong>Core Stack:</strong> SolidWorks / CAD, FDM 3D Printing, 24V DC Power &amp; Pneumatics,
-            STM32 (C/C++), PlatformIO, Python 3.11
+        <div class="info-card">
+          <h3>Core Stack</h3>
+          <p>
+            SolidWorks / CAD, FDM 3D Printing, 24V DC Power &amp; Pneumatics, STM32 (C/C++), PlatformIO, Python 3.11
           </p>
         </div>
       </div>

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Case study for Joshua Hodson's 2023-24 VEX Robotics Over Under competition robot.">
   <title>VEX Robotics | Joshua Hodson</title>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=10">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTM6M3TF0B"></script>
   <script>
@@ -101,7 +101,7 @@
     <section class="detail-section two-column media-left" id="video">
       <div>
         <div class="photo-row">
-          <figure class="photo-placeholder ratio-4-3">
+          <figure class="photo-placeholder ratio-16-9">
             <img loading="lazy" src="assets/vex-field-layout.webp" srcset="assets/vex-field-layout-600.webp 600w, assets/vex-field-layout.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="VEX Robotics field layout and scoring zones">
             <figcaption>VEX Robotics Over Under field layout</figcaption>
           </figure>
@@ -131,30 +131,36 @@
     <section class="detail-section">
       <h2>Drivetrain &amp; Mechanism Iteration</h2>
       <div class="photo-grid three">
-        <figure class="photo-placeholder ratio-square">
+        <figure class="photo-placeholder ratio-4-3">
           <img loading="lazy" src="assets/vex-robot-views-front.webp" srcset="assets/vex-robot-views-front-600.webp 600w, assets/vex-robot-views-front.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Front view (uncompleted)">
           <figcaption>Front view (early build)</figcaption>
         </figure>
-        <figure class="photo-placeholder ratio-square">
+        <figure class="photo-placeholder ratio-4-3">
           <img loading="lazy" src="assets/vex-robot-views-side.webp" srcset="assets/vex-robot-views-side-600.webp 600w, assets/vex-robot-views-side.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Side view (uncompleted)">
           <figcaption>Side view (early build)</figcaption>
         </figure>
-        <figure class="photo-placeholder ratio-square">
+        <figure class="photo-placeholder ratio-4-3">
           <img loading="lazy" src="assets/vex-robot-views-rear.webp" srcset="assets/vex-robot-views-rear-600.webp 600w, assets/vex-robot-views-rear.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Rear view (uncompleted)">
           <figcaption>Rear view (early build)</figcaption>
         </figure>
       </div>
-      <p>
-        <strong>Pipe-Crossing Drivetrain:</strong> Used an individual-motor 4WD chassis paired with compliant middle
-        traction wheels and front skid ramps so the robot could drive cleanly over the central barrier pipes
-        without high-centering.
-      </p>
-      <p>
-        <strong>Dual-Purpose Vertical Climb:</strong> After early climber prototypes struggled with clearance and
-        stability, I redesigned the vertical lift to mount the puncher above the climbing linkage directly over the
-        crossbar. That single architecture allowed the robot to climb at the buzzer, elevate to block opposing
-        field shots mid-match, and fire over defenders.
-      </p>
+      <div class="info-grid two">
+        <div class="info-card">
+          <h3>Pipe-Crossing Drivetrain</h3>
+          <p>
+            Used an individual-motor 4WD chassis paired with compliant middle traction wheels and front skid ramps so
+            the robot could drive cleanly over the central barrier pipes without high-centering.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Dual-Purpose Vertical Climb</h3>
+          <p>
+            After early climber prototypes struggled with clearance and stability, I redesigned the vertical lift to
+            mount the puncher above the climbing linkage directly over the crossbar. That single architecture allowed
+            the robot to climb at the buzzer, elevate to block opposing field shots mid-match, and fire over defenders.
+          </p>
+        </div>
+      </div>
     </section>
 
     <section class="detail-section reflection-files" id="files">
