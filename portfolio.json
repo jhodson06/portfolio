@@ -3,7 +3,7 @@
   "last_equity": "51681.46",
   "buying_power": "206725.84",
   "status": "ACTIVE",
-  "last_updated": "2026-12-22T21:00:01Z",
+  "last_updated": "2026-12-23T21:00:03Z",
   "history": [
     {
       "timestamp": 1783368000,
@@ -492,6 +492,10 @@
     {
       "timestamp": 1797969600,
       "equity": 51681.46
+    },
+    {
+      "timestamp": 1798056000,
+      "equity": 51681.46
     }
   ],
   "snp_history": [
@@ -972,8 +976,8 @@
       "equity": 48751.1
     },
     {
-      "timestamp": 1797897600,
-      "equity": 48530.33
+      "timestamp": 1797984000,
+      "equity": 48945.2
     }
   ]
 }
